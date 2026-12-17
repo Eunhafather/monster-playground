@@ -83,3 +83,34 @@ body:has(.trail-top) .top{margin-bottom:4px;padding-block:8px}
 #app .trail .drag-arrow{font-size:12px}
 #app .trail .drag-arrow svg{width:24px}
 }
+.field-art{display:block;width:100%;height:100%;pointer-events:none}
+.choice-habitat .habitat-objects{grid-template-rows:repeat(var(--rows),minmax(0,1fr));inset:38% 9% 5%!important;gap:1px;align-items:stretch;justify-items:stretch}
+.choice-habitat .habitat-objects>.quantity-object{position:relative;min-height:0;min-width:0;height:100%;width:100%;max-width:none}
+.choice-habitat .quantity-object .field-art{width:100%!important;height:100%!important;max-height:100%;max-width:100%}
+.choice-habitat .habitat-objects .bank-counter{border:0;background:transparent}
+.choice-habitat .habitat-objects .counted{background:#ffffffa6;outline:2px solid #247962}
+.choice-habitat .bank-counter small:not(:empty){position:absolute;right:-2px;top:-3px;background:#145e53;color:white;border:1px solid white;border-radius:14px;min-width:20px;padding:3px;font-size:13px}
+#app .trail>.quantity-question-scene .choice-habitat{width:100%;flex-basis:auto}
+#app .trail>.quantity-question-scene .quantity-drawing{max-width:440px}
+#app .trail>.quantity-question-scene{padding:6px}
+#app .trail .math-scene{background:linear-gradient(#d8f4fd 0 44%,#dcefb0 44% 92%,#b4db85 92%);padding:clamp(6px,2vw,20px)}
+.trail .math-scene .drag-zone{border-radius:24px;position:relative;isolation:isolate}
+.trail .drag-zone.orchard{border:0;background:radial-gradient(ellipse 49% 44% at 50% 41%,#c9ed8d 15%,#84ce73 96%,transparent 98%),linear-gradient(90deg,transparent 43%,#a86640 43% 57%,transparent 57%)}
+.trail .drag-zone.woven{background:repeating-linear-gradient(0deg,#fff1ca99 0 11px,#f3d09277 11px 14px),#ffefc8;border-color:#b87941;box-shadow:inset 0 -8px #dda15a}
+.trail .drag-zone.picnic{background:#fffcf1;border-color:#ab743c}
+.trail .drag-zone .zone-title,.trail .drag-zone .zone-subtitle{background:#fffef4ed;padding:4px 7px;border-radius:12px;color:#274954;line-height:1.25}
+#app .trail .drag-zone.drop-ready{outline:4px solid #2885ad;background:#ddf5ff}
+.trail .drag-zone .berry-item.draggable{background:#fffdf5;border-radius:16px;border:1px solid #e8edd5;box-shadow:0 3px 0 #335f3b33}
+.trail .drag-zone .berry-item.removed svg{visibility:hidden}
+.trail .drag-zone .berry-item.removed{border-color:#b18958}
+.harvest-track{margin:8px auto;display:block;height:10px;width:min(240px,80%);border-radius:12px;background:linear-gradient(to right,#218569 var(--done),#e1eade var(--done))}
+.tower-board{height:128px;width:min(100%,68px);display:flex;justify-content:center;align-items:end;border-bottom:4px solid #759594}
+.toy-tower{width:75%;display:flex;flex-direction:column-reverse}
+.toy-tower i{flex:1;border-radius:3px;background:linear-gradient(95deg,#ffffff38,transparent 22% 80%,#09264928 80%),var(--tile);box-shadow:inset 0 -2px #36515c33,inset 0 1px #ffffffb0}
+.trail .bank-cup{background:#edfaff;border-color:#59849c;border-radius:6px 6px 16px 16px;box-shadow:0 5px #38576b1a;max-width:100%}
+.trail .bank-cup>div{background:linear-gradient(#5edce1,#3a99d7);border-top:3px solid #167693}
+.trail .bank-cup:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 12%,#ffffff99 12% 22%,transparent 22%),repeating-linear-gradient(to top,transparent 0 calc(10% - 2px),#33586999 calc(10% - 2px) 10%) right/23% 100% no-repeat}
+.trail .numbered-balance{filter:drop-shadow(0 4px 0 #30544513)}
+.trail .word-picture svg{filter:drop-shadow(0 3px 1px #33515c12)}
+#app .trail .drag-zone.orchard{background:radial-gradient(ellipse 36% 31% at 36% 41%,#b8e67f 0%,#91d96a 96%,transparent 97%),radial-gradient(ellipse 34% 30% at 66% 43%,#7fc768 96%,transparent 97%),radial-gradient(ellipse 38% 29% at 51% 30%,#a3df76 96%,transparent 97%),radial-gradient(ellipse 42% 23% at 50% 57%,#63b16c 96%,transparent 97%),linear-gradient(90deg,transparent 43%,#ad714c 43% 50%,#93593f 50% 57%,transparent 57%) center bottom/100% 50% no-repeat}
+#app .trail .drag-zone.orchard .zone-title{position:relative;z-index:1}
