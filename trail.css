@@ -1,0 +1,85 @@
+body:has(.trail-top){background:#f4f7ed;color:#213f55}
+body:has(.trail-top) .shell{max-width:1040px}
+body:has(.trail-top) .top{margin-bottom:4px;padding-block:8px}
+.trail-top,.trail-path{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.trail-top{margin:4px 0 10px}
+.trail-top .quiet,.trail-stars{font-size:17px;border-radius:30px;padding:7px 16px;min-height:38px}
+.trail-stars{background:#fff0bd;color:#855107;border:1px solid #f4dc96}
+.trail-path{width:min(46%,370px);gap:4px}
+.trail-path b{font-size:16px;white-space:nowrap;margin-left:6px}
+.trail-path i{height:10px;flex:1;border-radius:16px;background:#d8e4dc}
+.trail-path .here{background:#ffba45;box-shadow:0 0 0 2px white;height:14px}
+.trail-path .past{background:#369c78}
+#app .trail{--ink:#176755;--wash:#e9f7ef;--ring:#248570;padding:0 clamp(12px,3vw,30px) 18px;border:0;box-shadow:0 5px 0 #dce6d9,0 12px 34px #274e4410;border-radius:28px;background:#fffefa}
+#app .trail.english{--ink:#2c628e;--wash:#e8f5ff;--ring:#3982b9}
+#app .trail .task-head{display:grid;grid-template-columns:clamp(105px,18%,166px) minmax(0,1fr);gap:14px;align-items:center;margin:0 clamp(-30px,-3vw,-12px);background:#d1eff8 url(meadow.svg) center/100% 100% no-repeat;border-radius:28px 28px 0 0;padding:16px 5% 19px 3%;min-height:158px}
+.trail .task-head>div{position:relative;background:#fffffff5;padding:14px 22px;border-radius:20px;min-width:0;box-shadow:0 4px 0 #3d836b21}
+.trail .task-head>div:before{content:"";position:absolute;right:100%;top:44%;border:10px solid transparent;border-right-color:white}
+.trail .guide{display:grid;place-items:center;position:relative;align-self:end}
+.trail .guide:before{content:"";position:absolute;bottom:-4px;width:78%;height:14%;background:#42896b4d;border-radius:50%}
+#app .trail .guide img{height:clamp(110px,15vw,145px);width:100%;max-width:100%;object-fit:contain;position:relative;filter:drop-shadow(0 3px 0 #ffffffba)}
+#app .trail .eyebrow{font-size:15px;color:var(--ink);letter-spacing:.03em;margin:0 0 4px}
+#app .trail .prompt{font-size:clamp(23px,3.1vw,32px);line-height:1.24;margin:0;color:#203f55;overflow-wrap:anywhere}
+#app .trail :is(.translation,.helper){font-size:clamp(16px,2vw,20px);margin:5px 0 0;color:#476174;line-height:1.35}
+#app .trail .toolbar{margin:10px 0;align-items:center}
+#app .trail .toolbar button{min-height:44px;font-size:16px;padding:6px 14px;border-radius:15px}
+#app .trail .hintbtn{display:flex;align-items:center;gap:6px;color:#77521c;background:#fff1c5;border:1px solid #eed585}
+.tip-friend img{display:block;width:34px;height:34px;object-fit:contain}
+.trail #speechLine:empty,.trail .feedback:has(#nextBtn[hidden]) #feedbackText:empty,.trail .feedback:has(#nextBtn[hidden]):has(#feedbackText:empty){display:none}
+#app .trail>.bank-scene,#app .trail .math-scene{background:var(--wash);border:0;border-radius:23px;margin:10px auto 16px;padding:clamp(10px,2vw,20px)}
+#app .trail .grade-clock{max-width:100%;width:min(230px,50vw);filter:drop-shadow(0 5px 0 #19565133)}
+#app .trail .quantity-question-scene{width:100%}
+#app .trail .quantity-question-scene .quantity-drawing{margin:auto;width:min(100%,480px)}
+#app .trail .bank-options{margin:12px 0 0;gap:clamp(8px,1.8vw,18px)}
+#app .trail .bank-options .option-card{background:white;border:2px solid #dce6e7;box-shadow:0 4px 0 #dce6e7;border-radius:20px;overflow:hidden;transition:transform .14s}
+#app .trail .bank-options .choice{background:transparent;color:#243f57}
+#app .trail .bank-options .option-card.selected-answer,#app .trail .number.selected-answer{border-color:var(--ring);background:var(--wash);box-shadow:0 4px 0 var(--ring);transform:translateY(-2px)}
+#app .trail .bank-options .option-card.hinted{outline:3px dashed #3376ab;outline-offset:-4px}
+#app .trail .bank-options .option-card.correct{background:#dcf9db;border-color:#448556}
+#app .trail .expression-listen{background:var(--wash);color:var(--ink);font-size:20px;min-height:40px}
+#app .trail .feedback{background:transparent;padding:0;min-height:0;margin:18px 0 0}
+#app .trail #nextBtn{border-radius:17px;background:var(--ink);box-shadow:0 4px 0 #153b4a;color:white;min-width:min(200px,100%)}
+#app .trail.counting .choice,#app .trail.counting .bank-choice-art{min-height:0;height:auto;padding:6px}
+#app .trail.counting .bank-value{font-size:clamp(32px,5vw,48px);color:var(--ink)}
+.trail .bank-bar:not(.vertical) span{border:0;background:linear-gradient(90deg,#ec8579 10%,#b9ccd1 10% 18%,transparent 18% 83%,#e9b77b 83% 94%,#314562 94%),linear-gradient(#ffd567 32%,#eda537 32% 75%,#d27c21 75%);clip-path:polygon(0 0,83% 0,100% 50%,83% 100%,0 100%);border-radius:4px 0 0 4px}
+.trail .bank-bar.vertical span{background:repeating-linear-gradient(to top,#44a093 0 13px,#80d2b1 13px 16px);border-color:#337b74;border-radius:8px 8px 0 0}
+#answerDialog .win-friend img{width:104px;height:100px;object-fit:contain}
+#answerDialog .answer-result-icon:has(.win-friend){width:auto;height:auto;background:none;margin:auto}
+.professor-advice .professor-portrait{object-fit:contain;max-height:120px}
+@media(max-width:600px){
+#app .trail .task-head{grid-template-columns:22% minmax(0,1fr);padding:14px 10px 16px 6px;gap:8px;min-height:122px}
+.trail .task-head>div{padding:11px;border-radius:16px}
+#app .trail .prompt{font-size:20px}
+#app .trail .eyebrow{font-size:13px}
+#app .trail .translation,#app .trail .helper{font-size:15px}
+#app .trail .guide img{height:86px}
+.trail-top .quiet,.trail-stars{padding:7px 10px;font-size:15px}
+#app .trail .toolbar button{padding:5px 8px;font-size:14px}
+#app .trail .toolbar{gap:4px}
+#app .trail .question-nav{gap:5px}
+.tip-friend img{width:26px;height:26px}
+.trail-path{gap:2px}.trail-path b{font-size:13px}
+#app .trail .bank-options .option-card{border-radius:15px}
+}
+#app .lab-card-top .lab-subject-icon{width:78px;height:78px;background:transparent;box-shadow:none;border:0}
+#app .lab-card-top .lab-subject-icon img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 2px #2529401f)}
+#app .lab-study-card.english{background:linear-gradient(#e7f5ff,#fff 48%)}
+#app .lab-study-card.math{background:linear-gradient(#e7f6d9,#fff 48%)}
+#app .trail[data-lesson="m42"] .bank-options{display:grid;grid-template-columns:1fr;gap:12px}
+#app .trail[data-lesson="m42"] .choice{display:flex;flex-direction:row-reverse;align-items:center;gap:14px;height:auto;min-height:62px;padding:8px 14px}
+#app .trail[data-lesson="m42"] .foodname{flex:0 0 40px;margin:0;font-size:18px}
+#app .trail[data-lesson="m42"] .bank-choice-art{flex:1;min-height:0;height:auto}
+#app .trail[data-lesson="m42"] .bank-bar{height:42px}
+#app .trail[data-lesson="m42"] .bank-bar span{height:26px}
+#app .trail .drag-zone .berry-row{width:100%;gap:5px}
+@media(max-width:680px){
+#app .trail .math-scene{padding:6px;gap:4px;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr)}
+#app .trail .drag-zone{padding:6px 2px;min-height:165px;justify-content:center}
+#app .trail .drag-zone .berry-item{width:clamp(40px,12vw,49px);height:46px;min-width:0;min-height:0;padding:1px;position:relative}
+#app .trail .drag-zone .berry-item svg{width:100%;height:100%}
+#app .trail .drag-zone .berry-item span{position:absolute;bottom:0;right:0;background:white;font-size:12px;border-radius:6px}
+#app .trail .drag-zone .draggable span{display:none}
+#app .trail .drag-zone .berry-row{gap:2px;min-height:48px}
+#app .trail .drag-arrow{font-size:12px}
+#app .trail .drag-arrow svg{width:24px}
+}
