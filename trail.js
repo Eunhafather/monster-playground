@@ -638,3 +638,28 @@ nextRound=function(){
    line.prepend(face);
  };
 })();
+
+// Collection stamps are derived from saved stars, including older saves.
+(()=>{
+ const book=showBook,finish=finishGame;
+ function stamps(id){
+   const stars=evoStars(id),line=EVOLUTION_LINES[id];
+   const goals=[[1,'첫 발걸음'],[5,'다섯 걸음'],[10,'탐험가'],...line.stages.slice(1).map(s=>[s.stars,s.name])];
+   const next=goals.find(([n])=>n>stars);
+   return '<section class="stamp-page"><h3>'+line.baseName+'의 모험 도장 · '+goals.filter(([n])=>n<=stars).length+'/'+goals.length+'</h3><div>'+goals.map(([n,title])=>'<span class="'+(stars>=n?'earned':'')+'"><b>'+(stars>=n?'★':'☆')+'</b>'+title+'<small>별 '+n+'개</small></span>').join('')+'</div><p>'+(next?'별 '+(next[0]-stars)+'개를 더 모으면 ‘'+next[1]+'’ 도장을 받아!':'모든 도장을 모았어!')+'</p></section>';
+ }
+ showBook=function(id=store.friend){
+   book(id);
+   app.querySelector('.evolution-grid')?.insertAdjacentHTML('afterend',stamps(EVOLUTION_LINES[id]?id:store.friend));
+ };
+ finishGame=function(){
+   const old=evoStars();
+   finish();
+   if(evoStars()!==old+1)return;
+   const panel=app.querySelector('.celebrate');
+   if(!panel)return;
+   panel.querySelector('.actions').insertAdjacentHTML('beforebegin',stamps(store.friend));
+   if([1,5,10].includes(old+1)||EVOLUTION_LINES[store.friend].stages.some(s=>s.stars===old+1))
+     panel.querySelector('.stamp-page h3').textContent='새 도장을 받았어! '+panel.querySelector('.stamp-page h3').textContent;
+ };
+})();

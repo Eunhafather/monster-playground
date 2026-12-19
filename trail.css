@@ -316,3 +316,11 @@ html body svg.study-art:not(svg svg){display:inline-block;vertical-align:middle;
 #answerDialog .buddy-line{word-break:keep-all;line-height:1.5}
 #answerDialog .buddy-face{display:inline-block;margin-right:6px;font:22px/1 system-ui;vertical-align:middle}
 #answerDialog[data-result=wrong] .buddy-line{color:#805020;background:#fff6dc;border-radius:16px;padding:8px}
+.stamp-page{max-width:760px;margin:18px auto;padding:16px;border:2px dashed #c7b990;border-radius:24px;background:#fffbed;color:#64472d;text-align:center}
+.stamp-page h3,.stamp-page p{margin:5px auto;font-size:18px;word-break:keep-all}
+.stamp-page>div{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:14px 0}
+.stamp-page span{display:grid;align-content:start;width:82px;padding:7px 3px;border-radius:16px;background:#f0ecde;color:#645e50;font-size:14px}
+.stamp-page .earned{background:white;color:#166058;box-shadow:0 3px #b1dace}
+.stamp-page b{font:28px/1.3 sans-serif}
+.stamp-page .earned b{color:#ffbd2e;text-shadow:0 2px #a75913}
+.stamp-page small{font-size:13px;margin-top:5px}
