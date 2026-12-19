@@ -200,3 +200,48 @@ html body svg.study-art:not(svg svg){display:inline-block;vertical-align:middle;
 #app .trail.english .social-wave{bottom:84px}
 #app .trail.english .social-received-item{bottom:57px;font-size:34px}
 }
+/* Hands-on lessons */
+.tally,.piece-guide,.practice-tools,.adjust{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;text-align:center;color:#264b50}
+.tally,.piece-guide,.practice-tools{margin:10px auto 14px;font-size:17px}
+.tally .quiet,.practice-tools .quiet{min-height:44px;padding:7px 13px;border-radius:16px;color:#146553;background:#eff9ee;border:1px solid #a7cfb7}
+.tally output{min-width:9em}
+#app .trail .bank-counter.counted{position:relative;outline:2px solid #228363;border-radius:14px;background:#ffffffba}
+#app .trail .bank-counter.counted small{position:absolute;top:-4px;right:-4px;padding:2px;min-width:21px;font-size:14px;border:1px solid white;border-radius:20px;background:#196653;color:white;line-height:1.1}
+.piece-guide:has(.piece-slot){flex-direction:column}
+.piece-slot{width:96px;height:78px;display:grid;place-items:center;border:3px dashed #579780;border-radius:20px;background:#eefff6;color:#236455;font-size:32px}
+#app .trail .drop-piece .bank-choice-art{display:grid;place-items:center;width:100%;height:100%;min-height:0;min-width:0;padding:0;pointer-events:none}
+#app .trail .drop-piece .bank-icon,.carry-piece .bank-icon{font-size:50px!important;line-height:1}
+#app .trail .drop-piece .shape-piece,.carry-piece .shape-piece{width:100%!important;height:auto!important;max-width:60px!important}
+#app .trail .bank-pattern .drop-piece .shape-piece{width:85%!important;max-width:42px!important}
+#app .trail .drop-piece.filled{background:#e2f4ff;border:2px solid #3481b4}
+#app .trail .drop-piece.ready{box-shadow:0 0 0 5px #ffba4480}
+#app .trail .drop-piece.aim{background:#fff0a9;border-color:#db862b;transform:scale(1.09)}
+.grabbable,.clock-work svg{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
+.grabbable *{pointer-events:none}
+.in-hand{opacity:.55}
+.carry-piece{position:fixed;z-index:9999;transform:translate(-50%,-65%);width:72px;height:72px;display:grid;place-items:center;pointer-events:none;border:2px solid #deac52;background:#fffef4;border-radius:21px;box-shadow:0 6px 15px #203e5540;font-size:44px}
+#app .trail .clock-lab{display:flex;flex-flow:row wrap;justify-content:center;align-items:flex-start;gap:16px}
+.clock-fixed,.clock-work{display:flex;flex-direction:column;align-items:center;gap:9px;min-width:0;flex:1 1 155px;max-width:240px}
+.clock-work[hidden],.adjust[hidden]{display:none!important}
+#app .trail .clock-lab .grade-clock{width:100%!important;max-width:230px!important;height:auto!important;aspect-ratio:1}
+.clock-work .grade-clock>circle:first-child{stroke:#edac49}
+.clock-work output{padding:4px 16px;background:#fff2cc;color:#78511a;border-radius:15px}
+.adjust p{width:100%;margin:0 0 3px;line-height:1.4}
+.adjust button{font-size:16px}
+@media(max-width:540px){
+#app .trail .clock-lab{padding:9px;gap:8px}
+#app .trail .clock-lab:has(.clock-work:not([hidden])) .clock-fixed{flex:0 0 30%;font-size:14px}
+#app .trail .clock-work{flex:1 1 0}
+#app .trail .adjust{gap:4px}
+#app .trail .adjust button{font-size:14px;padding:6px 9px}
+.tally,.piece-guide,.practice-tools{font-size:15px}
+}
+@media(prefers-reduced-motion:no-preference){
+.trail .bank-counter.counted small,.drop-piece.filled .bank-choice-art{animation:piece-pop .28s ease-out}
+#answerDialog[open] .win-friend[data-cheer="1"] img{animation:buddy-wave .65s ease-in-out}
+#answerDialog[open] .win-friend[data-cheer="2"] img{animation:buddy-spin .6s ease-out}
+#answerDialog[open] .win-friend[data-cheer="2"]:after{animation:piece-pop .5s ease-out}
+@keyframes piece-pop{0%{transform:scale(.55)}65%{transform:scale(1.14)}100%{transform:scale(1)}}
+@keyframes buddy-wave{25%{transform:rotate(-12deg)}60%{transform:rotate(12deg)}85%{transform:rotate(-5deg)}}
+@keyframes buddy-spin{0%{transform:scale(.8)}45%{transform:scale(1.1) translateY(-7px)}100%{transform:scale(1)}}
+}

@@ -322,3 +322,177 @@ nextRound=function(){
  illustrate(dialog);
 };
 })();
+
+// Hands-on activities reuse the existing selection and grading state.
+(()=>{
+ const current=()=>session?.deck[session.index];
+ const locked=()=>!session||page!=='play'||session.finished||session.checking||session.solved;
+ const select=(root,selector)=>root.querySelector(selector);
+ function counter(panel){
+   const items=[...panel.querySelectorAll('.bank-scene [data-count]')].filter(el=>!el.closest('.professor-hint'));
+   if(!items.length)return;
+   const scene=items[0].closest('.bank-scene');
+   scene.insertAdjacentHTML('afterend','<div class="tally"><output></output><button class="quiet">다시 세기</button></div>');
+   const bar=scene.nextElementSibling;
+   function update(){
+     const n=session.counted.length;
+     bar.querySelector('output').textContent=n?'지금까지 '+n+'개 셌어!':'그림을 하나씩 콕 눌러 봐!';
+     bar.querySelector('button').disabled=locked()||!n;
+     for(const item of items){
+       item.setAttribute('aria-pressed',String(item.classList.contains('counted')));
+       item.disabled=locked();
+     }
+   }
+   for(const item of items)item.addEventListener('click',update);
+   bar.querySelector('button').onclick=()=>{
+     if(locked())return;
+     stopSpeech();session.counted=[];
+     for(const item of items){item.classList.remove('counted');item.querySelector('small').textContent=''}
+     update();
+   };
+   update();
+ }
+ let cancel=()=>{};
+ window.addEventListener('blur',()=>cancel());
+ window.addEventListener('pagehide',()=>cancel());
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)cancel()});
+ function attachPieces(panel,q){
+   const blank=select(panel,'.bank-pattern .blank');
+   const choices=select(panel,'.bank-options');
+   if(!choices)return;
+   choices.insertAdjacentHTML('beforebegin',`<div class="piece-guide"><span>${blank?'빈칸':'점선 칸'}에 끌어 놓거나 보기를 눌러 봐!</span>${blank?'':'<div class="piece-slot">?</div>'}</div>`);
+   const target=blank||select(panel,'.piece-slot');
+   target.classList.add('drop-piece');
+   target.setAttribute('aria-live','polite');
+   const cards=[...choices.querySelectorAll('[data-option]')];
+   function draw(){
+     const card=cards.find(e=>e.dataset.option===session.pendingId);
+     const o=q.options.find(v=>v.id===session.pendingId);
+     target.classList.toggle('filled',!!card);
+     target.textContent=card?'':'?';
+     if(card)target.append(select(card,'.bank-choice-art').cloneNode(true));
+     target.setAttribute('aria-label',o?'선택한 보기 '+(o.ko||o.en):'보기 놓는 곳');
+   }
+   panel.refreshPieces=draw;draw();
+   if(locked())return;
+   for(const card of cards){
+     const btn=select(card,'.choice');
+     btn.classList.add('grabbable');
+     let block=false;
+     btn.addEventListener('click',e=>{if(block&&e.detail!==0){e.preventDefault();e.stopImmediatePropagation()}},true);
+     btn.onpointerdown=e=>{
+       if(locked()||!e.isPrimary||e.button!==0)return;
+       cancel();block=false;
+       const id=e.pointerId,initialX=e.clientX,initialY=e.clientY;
+       let ghost=null;
+       btn.setPointerCapture(id);
+       const over=ev=>{
+         const r=target.getBoundingClientRect(),pad=blank?14:10;
+         return ev.clientX>=r.left-pad&&ev.clientX<=r.right+pad&&ev.clientY>=r.top-pad&&ev.clientY<=r.bottom+pad;
+       };
+       function clear(){
+         ghost?.remove();card.classList.remove('in-hand');target.classList.remove('aim','ready');
+         btn.onpointermove=btn.onpointerup=btn.onpointercancel=btn.onlostpointercapture=null;
+         if(btn.hasPointerCapture(id))btn.releasePointerCapture(id);
+         cancel=()=>{};
+       }
+       cancel=clear;
+       btn.onpointercancel=btn.onlostpointercapture=clear;
+       btn.onpointermove=ev=>{
+         if(ev.pointerId!==id)return;
+         if(!ghost&&Math.hypot(ev.clientX-initialX,ev.clientY-initialY)<7)return;
+         if(!ghost){
+           block=true;ghost=select(btn,'.bank-choice-art').cloneNode(true);
+           ghost.className='carry-piece';ghost.setAttribute('aria-hidden','true');document.body.append(ghost);
+           target.classList.add('ready');card.classList.add('in-hand');
+         }
+         ghost.style.left=ev.clientX+'px';ghost.style.top=ev.clientY+'px';
+         target.classList.toggle('aim',over(ev));
+       };
+       btn.onpointerup=ev=>{
+         if(ev.pointerId!==id)return;
+         const drop=(ghost?over(ev):document.elementFromPoint(ev.clientX,ev.clientY)===btn)&&!locked()&&current()===q;
+         clear();
+         if(drop){block=true;answerChoice(card.dataset.option)}
+       };
+     };
+   }
+ }
+ function practice(panel){
+   const ref=select(panel,'.bank-scene .grade-clock');
+   if(!ref)return;
+   const scene=ref.closest('.bank-scene');
+   scene.classList.add('clock-lab');
+   const fixed=document.createElement('div');fixed.className='clock-fixed';
+   ref.before(fixed);fixed.append(ref);
+   fixed.insertAdjacentHTML('afterbegin','<strong>문제 시계</strong>');
+   fixed.insertAdjacentHTML('afterend',`<div hidden class="clock-work"><strong>연습 시계</strong>${clockSvg({hour:3,half:false})}<output></output></div>`);
+   scene.insertAdjacentHTML('afterend','<div class="practice-tools"><button class="quiet opener" aria-expanded="false">시곗바늘 움직여 보기</button><div hidden class="adjust"><p>바늘 끝을 끌거나 버튼을 눌러 봐. 답은 문제 시계를 보고 골라 줘!</p><button class="quiet">한 시간 뒤</button><button class="quiet">30분 뒤</button><button class="quiet">처음으로</button></div></div>');
+   const tools=scene.nextElementSibling,work=scene.querySelector('.clock-work'),dial=work.querySelector('svg');
+   const [hour,minute]=dial.querySelectorAll('line');
+   const opener=tools.querySelector('.opener'),controls=tools.querySelector('.adjust');
+   dial.setAttribute('aria-label','바늘을 움직여 보는 연습 시계');
+   let ticks=6;
+   function show(v){
+     ticks=(v+24)%24;
+     for(const [hand,angle,r] of [[hour,ticks*15,54],[minute,ticks%2*180,78]]){
+       hand.setAttribute('x2',120+r*Math.sin(angle*Math.PI/180));
+       hand.setAttribute('y2',120-r*Math.cos(angle*Math.PI/180));
+     }
+     work.querySelector('output').textContent=(Math.floor(ticks/2)||12)+'시'+(ticks%2?' 30분':' 정각');
+   }
+   show(6);
+   opener.onclick=()=>{
+     work.hidden=!work.hidden;controls.hidden=work.hidden;
+     opener.textContent=work.hidden?'시곗바늘 움직여 보기':'연습 시계 접기';
+     opener.setAttribute('aria-expanded',String(!work.hidden));
+   };
+   controls.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>show(i===0?ticks+2:i===1?ticks+1:6));
+   const local=e=>new DOMPoint(e.clientX,e.clientY).matrixTransform(dial.getScreenCTM().inverse());
+   dial.onpointerdown=e=>{
+     if(!e.isPrimary||e.button!==0)return;
+     const p=local(e),dist=h=>Math.hypot(p.x-h.getAttribute('x2'),p.y-h.getAttribute('y2'));
+     const useHour=dist(hour)<=dist(minute);
+     if(Math.min(dist(hour),dist(minute))>36)return;
+     dial.setPointerCapture(e.pointerId);
+     const angle=p=>Math.atan2(p.x-120,120-p.y)/Math.PI;
+     let prev=angle(p),value=ticks;
+     const move=ev=>{
+       if(ev.pointerId!==e.pointerId)return;
+       const xy=local(ev);
+       if(Math.hypot(xy.x-120,xy.y-120)<15)return;
+       const a=angle(xy),delta=a-prev;
+       value+=(delta>1?delta-2:delta< -1?delta+2:delta)*(useHour?12:1);
+       prev=a;show(Math.round(value));
+     };
+     dial.onpointermove=move;
+     dial.onpointerup=ev=>{move(ev);dial.onpointermove=null};
+     dial.onlostpointercapture=dial.onpointercancel=()=>{dial.onpointermove=null;dial.onpointerup=null};
+   };
+ }
+ const ui=pendingUI;
+ pendingUI=function(){const result=ui();app.querySelector('.trail')?.refreshPieces?.();return result};
+ const decorate=decorateQuestion;
+ decorateQuestion=function(){
+   cancel();decorate();
+   const panel=app.querySelector('.trail'),q=current();
+   if(!panel||panel.dataset.hands)return;
+   panel.dataset.hands='1';
+   if(['m01','m02','m05','m06','m09'].includes(q.catalogId))counter(panel);
+   if(['m31','m32','m33','m50','e13','e14','e15'].includes(q.catalogId))attachPieces(panel,q);
+   if(['m46','m47'].includes(q.catalogId))practice(panel);
+ };
+ const grade=nextRound;
+ nextRound=function(){
+   grade();
+   const win=document.querySelector('#answerDialog[open] .win-friend');
+   if(!win||!answerResult?.correct)return;
+   const i=session.index%3;
+   win.dataset.cheer=String(i);
+   document.querySelector('#answerDialog .buddy-line').textContent=[
+     koJosa(friend().name,'이랑/랑')+' 한 걸음 더 갔어!',
+     '짝짝짝! 우리 손바닥 마주칠까?',
+     '야호! 우리 힘으로 풀었어!'
+   ][i];
+ };
+})();
