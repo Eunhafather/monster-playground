@@ -590,3 +590,22 @@ nextRound=function(){
    paint(state.step);
  };
 })();
+
+// English picture and word cards
+(()=>{
+ const decorate=decorateQuestion;
+ decorateQuestion=function(){
+   decorate();
+   const panel=app.querySelector('.trail.english'),q=session?.deck[session.index];
+   if(!panel||!q||q.kind!=='choice')return;
+   const cards=[...panel.querySelectorAll('.bank-options .option-card')];
+   if(!cards.length||!q.options.every(o=>['icon','text','coloredShape','color'].includes(o.visual)))return;
+   panel.classList.add('word-deck');
+   if(q.options.some(o=>o.en?.length>8))panel.classList.add('wide-words');
+   cards.forEach(card=>{
+     const label=card.querySelector('.foodname,.bank-text');
+     if(label)label.lang='en';
+     if(!card.querySelector('.choice-tick'))card.querySelector('.choice').insertAdjacentHTML('beforeend','<span class="choice-tick" aria-hidden="true">✓</span>');
+   });
+ };
+})();

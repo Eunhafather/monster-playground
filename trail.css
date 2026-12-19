@@ -299,3 +299,17 @@ html body svg.study-art:not(svg svg){display:inline-block;vertical-align:middle;
 #app .kit-tools button:disabled{opacity:.55}
 #app .trail .math-kit ~ .bank-options .quantity-choice{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center;width:100%}
 #app .trail .math-kit ~ .bank-options .quantity-drawing{min-width:0;max-width:100%}
+
+#app .word-deck .choice{position:relative;gap:6px;padding:10px 4px;min-width:0;min-height:104px}
+#app .word-deck .bank-choice-art{background:radial-gradient(ellipse,var(--wash) 46%,transparent 72%);border-radius:15px;width:100%;min-height:68px;height:auto}
+#app .word-deck .bank-choice-art .bank-icon{font-size:clamp(46px,13vw,86px)!important}
+#app .word-deck .foodname,#app .word-deck .bank-text{display:block;max-width:100%;font-size:clamp(17px,4vw,25px);line-height:1.25;overflow-wrap:anywhere;color:var(--ink)}
+#app .word-deck .foodname{padding:5px 0;border-top:2px dotted #a9c6d9;width:95%}
+.choice-tick{display:none;position:absolute;right:3px;top:3px;background:var(--ink);color:white;border-radius:50%;width:23px;height:23px;font:bold 16px/23px sans-serif}
+.selected-answer .choice-tick,[aria-pressed=true] .choice-tick{display:block}
+@media(max-width:540px){
+ #app .word-deck.wide-words .bank-options{grid-template-columns:1fr}
+ #app .word-deck.wide-words .choice{min-height:72px;padding:6px 24px}
+ #app .word-deck.wide-words .choice:has(.foodname){display:grid;grid-template-columns:32% 1fr}
+ #app .word-deck.wide-words .foodname{border:0}
+}
