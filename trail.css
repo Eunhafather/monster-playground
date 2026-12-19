@@ -114,3 +114,52 @@ body:has(.trail-top) .top{margin-bottom:4px;padding-block:8px}
 .trail .word-picture svg{filter:drop-shadow(0 3px 1px #33515c12)}
 #app .trail .drag-zone.orchard{background:radial-gradient(ellipse 36% 31% at 36% 41%,#b8e67f 0%,#91d96a 96%,transparent 97%),radial-gradient(ellipse 34% 30% at 66% 43%,#7fc768 96%,transparent 97%),radial-gradient(ellipse 38% 29% at 51% 30%,#a3df76 96%,transparent 97%),radial-gradient(ellipse 42% 23% at 50% 57%,#63b16c 96%,transparent 97%),linear-gradient(90deg,transparent 43%,#ad714c 43% 50%,#93593f 50% 57%,transparent 57%) center bottom/100% 50% no-repeat}
 #app .trail .drag-zone.orchard .zone-title{position:relative;z-index:1}
+/* Picture vocabulary and sorting trays */
+html body svg.study-art:not(svg svg){display:inline-block;vertical-align:middle;width:1em!important;height:1em!important;max-width:100%;pointer-events:none;filter:drop-shadow(0 .035em .015em #74361a19)}
+.trail .bank-icon:has(.study-art){line-height:1}
+.trail .bank-counter:has(.study-art){position:relative}
+#app .trail .bank-pattern>span:not(.blank){border-radius:26%;border:1px solid #c6ded7;box-shadow:0 4px #b9d6ca;background:#fffef9}
+#app .trail .bank-pattern>span.blank{border:2px dashed #cc8426;background:#fff4cc;color:#895315;border-radius:26%}
+.shape-piece{filter:drop-shadow(0 2px 0 #335b6b42);stroke-linejoin:round}
+.trail .bank-shapes{background:#fffaf0;border-radius:20px;padding:8px;box-shadow:inset 0 -3px #ebdec5;max-width:100%}
+#app .trail .object-bundle{border:2px solid #b57239;background:#f4c981;box-shadow:0 4px #ae6934,inset 0 3px #ffe8b1;border-radius:14px;padding:7px}
+#app .trail .bundle-apples{border-radius:9px;padding:4px;background:#fff4cf;box-shadow:inset 0 2px #cd914a;grid-template-columns:repeat(5,minmax(0,1.65rem));gap:1px}
+.trail .bundle-apples span{display:grid;place-items:center;background:#f7e1af;border-radius:42%;aspect-ratio:1}
+#app .trail .object-bundle small{color:#69411f;font-size:14px;display:block;margin-top:6px;text-align:center}
+#app .trail .single-apples{border:2px dashed #31826f;background:#fbfff9;border-radius:16px;gap:3px;padding:9px}
+#app .trail .single-apples>span[role=img]{font-size:30px}
+#app .trail .object-bundles p{color:#254b47;font-size:17px;text-align:center}
+#app .trail .object-bundles .bundle-trays{grid-template-columns:repeat(var(--bundle-columns),minmax(0,165px));width:auto;gap:12px}
+#app .trail .object-bundles .bundle-area{min-width:0}
+#app .trail .object-bundle{min-width:0}
+#app .trail .bundle-apples>span{font-size:clamp(16px,3vw,24px)}
+.fruit-chart{width:min(100%,660px);border:1px solid #bfdbce;background:white;border-radius:17px;overflow:hidden;box-shadow:0 3px #c9e2d4}
+.fruit-chart>[role=row]{display:grid;grid-template-columns:clamp(46px,11vw,96px) repeat(var(--columns),minmax(0,1fr));align-items:stretch}
+.fruit-chart>[role=row]+div{border-top:1px solid #d6e8df}
+.fruit-chart strong,.fruit-chart span{display:grid;place-items:center;min-width:0;min-height:48px}
+.fruit-chart strong{background:#246e61;color:white;font-size:clamp(13px,2vw,18px);padding:3px}
+.fruit-chart span{border-left:1px solid #d6e8df;font-size:clamp(21px,5vw,52px)}
+.fruit-chart span:nth-child(even){background:#f3faf7}
+.fruit-chart span:empty:after{content:"";width:4px;height:4px;border-radius:50%;background:#d4e6df}
+#answerDialog[data-result]{border-radius:26px;background:#fffcf4;max-height:90dvh;overflow-y:auto}
+#answerDialog[data-result=correct]{background:linear-gradient(#ddf7ea,#fffefa 60%)}
+#answerDialog .buddy-line{color:#426058;font-size:17px;margin:4px 0 12px}
+#answerDialog #answerTitle{margin-bottom:0}
+#answerDialog .try-mark{display:grid;place-items:center;background:#ffe7ac;color:#915511;border-radius:50%;width:48px;height:48px;margin:auto;font-size:32px}
+#answerDialog .win-friend{display:block;position:relative;width:160px;margin:auto}
+#answerDialog .win-friend:before,#answerDialog .win-friend:after{content:"✦";position:absolute;color:#eda52d;font-size:31px;left:3px;top:40%}
+#answerDialog .win-friend:after{left:auto;right:4px;top:5%}
+@media(prefers-reduced-motion:no-preference){
+#answerDialog[open] .win-friend img{animation:buddy-hop .5s ease-out}
+@keyframes buddy-hop{0%,100%{transform:translateY(0)}45%{transform:translateY(-12px)}}
+}
+@media(max-width:900px){
+#app .trail .object-bundles .bundle-trays{grid-template-columns:repeat(var(--bundle-columns-medium),minmax(0,160px))}
+}
+@media(max-width:540px){
+#app .trail .object-bundles .bundle-trays{grid-template-columns:repeat(var(--bundle-columns-medium),minmax(0,140px));gap:10px 5px}
+#app .trail .object-bundles .bundle-area{width:100%}
+#app .trail .object-bundle{padding:4px}
+#app .trail .bundle-apples{padding:2px}
+#app .trail .bank-scene:has(.fruit-chart){padding:6px 0}
+}

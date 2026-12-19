@@ -177,3 +177,80 @@ vocabularySvg=function(key,item){
  return a?original.slice(0,original.indexOf('>')+1)+a+'</svg>':original;
 };
 })();
+
+// Shared illustrations for the question, choices and visual hint.
+(()=>{
+const oval=(x,y,w,h,fill)=>`<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${h}" fill="${fill}"/>`;
+const shape=(d,c)=>`<path d="${d}" fill="${c}"/>`;
+const line=(d,c,w=4)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const rect=(x,y,w,h,r,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`;
+const leaf=shape('M50 24Q52 0 83 9Q74 29 50 24','#30865e')+shape('M51 23Q62 10 83 9Q64 5 55 13','#95c75c');
+const stem=line('M50 33Q50 16 40 10','#78412c',6);
+const shine=line('M24 51Q25 42 33 39','#fff9',6);
+const navy='#244d69',sun='#ffce47',paper='#fff8dd',green='#439964';
+const pictures={
+ apple:shape('M50 29C8 6 -7 63 27 90Q36 96 50 91Q70 98 82 80C108 28 72 15 50 29','#c7333f')+shape('M50 30C16 9 1 52 20 77Q58 100 80 58Q91 12 50 30','#f55548')+stem+leaf+shine,
+ banana:shape('M13 67Q66 82 73 14L83 15C99 70 48 112 10 75Z','#d99027')+shape('M12 67Q69 80 74 14L81 14Q84 95 15 78Z',sun)+line('M24 72Q60 75 74 37','#fff1a0')+line('M75 14L82 15M11 68L10 74','#68472d',6),
+ orange:oval(50,57,40,38,'#ed7d1d')+oval(47,54,36,34,'#ffad24')+leaf+shine+oval(65,71,2,2,'#ec8525')+oval(70,64,2,2,'#ec8525'),
+ pear:shape('M35 31C38 12 64 16 66 34C70 51 90 57 82 79C71 101 21 100 16 76Q12 61 29 46Z','#9abe39')+oval(45,67,27,23,'#c9db51')+stem+leaf+line('M28 66L34 57',paper,5),
+ peach:leaf+shape('M50 30C19 8 -12 56 28 83L51 95Q92 77 92 48C93 24 69 15 50 30','#ff9582')+shape('M50 30Q86 38 51 95Q73 48 50 30','#dc5159')+shine,
+ grape:stem+leaf+[[50,82],[37,66],[63,66],[23,45],[50,43],[77,45],[38,33],[63,33],[50,57]].map(([x,y],i)=>oval(x,y,14,14,'#613e97')+oval(x,y-2,13,12,i%2?'#9364cc':'#8056bc')+oval(x-4,y-6,4,3,'#ffffff70')).join(''),
+ carrot:line('M65 32L68 9M67 32L87 13M68 34L92 31',green,11)+shape('M9 90Q32 16 58 23Q83 31 75 50Q65 70 9 90','#f78827')+shape('M9 90Q38 47 61 25Q38 11 9 90','#ffbe49')+line('M36 40l9 7M24 60l9 6M51 69l-7-5','#d45d22'),
+ corn:oval(52,49,25,43,'#ed9826')+Array.from({length:7},(_,j)=>[0,1,2].map(i=>rect(32+i*14,14+j*10,12,9,4,sun)).join('')).join('')+shape('M55 94Q14 87 11 35Q47 54 55 94',green)+shape('M39 94Q49 54 90 23Q90 90 39 94','#7bbb53'),
+ broccoli:line('M49 84L49 45M49 68L22 39M49 68L79 42','#77b94d',17)+[[24,40],[76,40],[50,27],[44,48],[63,48]].map(([x,y])=>oval(x,y,21,19,'#23744f')+oval(x-2,y-5,18,15,green)+oval(x-8,y-12,6,4,'#8cc953')).join(''),
+ potato:shape('M9 59C13 33 48 7 74 16Q101 28 87 61C72 93 2 103 9 59','#b6773c')+oval(46,48,37,30,'#e9b76e')+[[34,42],[62,33],[57,63],[26,57]].map(([x,y])=>oval(x,y,4,3,'#bb8044')).join(''),
+ egg:oval(50,51,33,44,'#d29360')+oval(48,48,31,41,'#ffe1af')+line('M30 44Q30 33 40 24',paper,7),
+ bread:shape('M17 52C-15 -6 115 -6 83 52V82Q83 91 74 91H26Q17 91 17 82Z','#b76626')+shape('M24 48C-6 2 106 2 76 48V81H24Z','#ffce82')+rect(30,33,40,42,7,paper)+oval(50,36,29,15,paper)+oval(39,41,4,3,'#efc78c')+oval(59,63,3,3,'#efc78c'),
+ book:rect(14,12,74,82,8,navy)+rect(18,73,66,16,5,paper)+line('M27 82H81','#d9cba3',2)+rect(14,7,74,70,7,'#488fda')+rect(22,7,5,70,2,'#3169a8')+rect(36,22,40,21,3,paper)+line('M44 32H68',navy,3)+shape('M57 77V97L65 91L73 97V77','#fa6a4c'),
+ bag:rect(33,7,34,22,10,navy)+rect(39,13,22,14,7,paper)+rect(7,51,86,36,10,navy)+rect(14,18,72,76,20,'#c64246')+rect(16,18,67,70,21,'#f46e5a')+rect(24,50,52,35,9,'#275777')+rect(24,54,52,28,8,'#4886ab')+line('M29 62H71',paper,3)+rect(61,60,6,11,2,sun)+rect(39,30,22,10,3,paper),
+ pencil:'<g transform="rotate(42 50 50)">'+rect(37,4,26,73,4,sun)+rect(37,4,26,14,4,'#f0827c')+rect(37,17,26,8,1,'#aec3ce')+rect(54,25,9,52,0,'#ef9929')+shape('M37 77L50 98L63 77','#e4ad76')+shape('M45 90L50 98L55 90',navy)+'</g>',
+ pen:'<g transform="rotate(42 50 50)">'+rect(39,5,22,78,6,'#367fc2')+rect(37,3,26,36,6,navy)+rect(41,9,5,34,2,'#a1ddef')+line('M40 40H60',sun,5)+shape('M39 78H61L50 98','#93a7b7')+line('M50 92V97',navy,3)+'</g>'
+};
+const byIcon=new Map(WORDS.filter(w=>pictures[w.key]).map(w=>[w.icon.replaceAll('\ufe0f',''),w]));
+function illustrate(root){
+ if(!root)return;
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+ const edits=[];
+ while(walker.nextNode()){
+   const n=walker.currentNode,w=byIcon.get(n.data.trim().replaceAll('\ufe0f',''));
+   if(w&&!n.parentElement.closest('.study-art,button#nextBtn'))edits.push([n,w]);
+ }
+ for(const [n,w] of edits){
+   const host=n.parentElement,inside=host instanceof SVGTextElement;
+   const size=inside?Number(host.getAttribute('font-size')):0;
+   const node=document.createElementNS('http://www.w3.org/2000/svg','svg');
+   node.setAttribute('viewBox','0 0 100 100');node.setAttribute('class','study-art');node.dataset.item=w.key;node.setAttribute('role','img');node.setAttribute('aria-label',w.ko);
+   node.innerHTML=pictures[w.key];
+   if(inside){
+     if(!size)continue;
+     for(const attr of ['x','y'])node.setAttribute(attr,Number(host.getAttribute(attr))-size/2);
+     node.setAttribute('width',size);node.setAttribute('height',size);host.replaceWith(node);
+   }else n.replaceWith(node);
+ }
+}
+const oldGraphScene=bankScene;
+bankScene=function(q){
+ if(q.scene?.kind!=='graph')return oldGraphScene(q);
+ const rows=q.scene.rows,cols=Math.max(...rows.map(r=>r.count),5);
+ return `<div class="lesson-scene bank-scene"><div class="fruit-chart" role="table" aria-label="과일 그림표" style="--columns:${cols}">${rows.map(r=>`<div role="row"><strong role="rowheader">${esc(r.label)}</strong>${Array.from({length:cols},(_,i)=>`<span role="cell">${i<r.count?r.icon:''}</span>`).join('')}</div>`).join('')}</div>${q.scene.caption?`<p class="scene-caption">${esc(q.scene.caption)}</p>`:''}</div>`;
+};
+const oldShape=bankShape;
+bankShape=(...args)=>oldShape(...args).replace('<svg ','<svg class="shape-piece" ').replace('rx="4"','rx="1"');
+const before=decorateQuestion;
+decorateQuestion=function(){
+ before();illustrate(app.querySelector('.trail'));
+};
+const hint=giveHint;
+giveHint=function(){hint();illustrate(app.querySelector('.professor-hint'))};
+const next=nextRound;
+nextRound=function(){
+ next();
+ const dialog=document.getElementById('answerDialog');
+ if(!dialog.open||!answerResult)return;
+ const win=answerResult.correct;
+ if(!win)document.getElementById('answerIcon').innerHTML='<span class="try-mark" aria-hidden="true">?</span>';
+ dialog.querySelector('.buddy-line')?.remove();
+ document.getElementById('answerTitle').insertAdjacentHTML('afterend',`<p class="buddy-line">${win?esc(koJosa(friend().name,'이랑/랑'))+' 한 걸음 더 갔어!':'힌트를 보고 한 번 더 해 보자!'}</p>`);
+ illustrate(dialog);
+};
+})();
