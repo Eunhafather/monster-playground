@@ -699,3 +699,63 @@ nextRound=function(){
    return ids;
  };
 })();
+
+// Use the same topic list on the start screen, map and family settings.
+(()=>{
+ const home=showHome,map=showCatalog,log=renderLog,fields=populateTypeSelects;
+ function reviews(mode){
+   const age=ageFor(mode);
+   return BANK_CATALOG[age][mode].filter(x=>store.settings.practice?.[age+':'+mode+':'+x.id]?.need);
+ }
+ showHome=function(){
+   home();
+   for(const mode of ['math','english']){
+     const card=app.querySelector('.lab-study-card.'+mode);
+     if(!card)continue;
+     const n=reviews(mode).length;
+     card.querySelector('.lab-desc').textContent=n?'다시 연습할 유형이 '+n+'개 있어!':mode==='math'?'그림을 보며 수를 세어 볼까?':'그림과 소리로 단어를 찾아보자!';
+   }
+ };
+ showCatalog=function(mode){
+   map(mode);
+   const ids=new Set(reviews(mode).map(x=>x.id));
+   const cards=[...app.querySelectorAll('.catalog-card')];
+   cards.forEach(card=>{
+     const id=mode[0]+card.querySelector('span').textContent;
+     if(ids.has(id)){
+       card.classList.add('review-topic');
+       card.querySelector('small').textContent='다시 연습하기 · 첫 2문제 →';
+     }
+   });
+   if(!ids.size)return;
+   const filter=document.createElement('button');
+   filter.className='quiet review-filter';filter.textContent='복습할 유형만 보기 · '+ids.size;
+   filter.setAttribute('aria-pressed','false');
+   filter.onclick=()=>{
+     const only=filter.getAttribute('aria-pressed')==='false';
+     filter.setAttribute('aria-pressed',String(only));
+     filter.textContent=only?'전체 50개 보기':'복습할 유형만 보기 · '+ids.size;
+     cards.forEach(card=>card.hidden=only&&!card.classList.contains('review-topic'));
+     app.querySelectorAll('.catalog-group').forEach(g=>g.hidden=only&&!g.querySelector('.review-topic'));
+   };
+   app.querySelector('.catalog-ages').after(filter);
+ };
+ function summary(){
+   const parent=document.getElementById('parents');
+   parent.querySelector('.review-list')?.remove();
+   const block=document.createElement('section');
+   block.className='review-list';
+   block.innerHTML='<h3>현재 단계 복습 목록</h3>'+['english','math'].map(mode=>{
+     const topics=reviews(mode);
+     return '<p><b>'+(mode==='math'?'수학':'영어')+'</b> '+(topics.map(x=>esc(x.name)).join(' · ')||'복습할 유형이 없어요.')+'</p>';
+   }).join('')+'<small>자동 선택 칸이 있으면 복습 유형을 우선 배정해요. 힌트 없이 첫 시도에 두 번 맞히면 목록에서 빠져요.</small>';
+   parent.querySelector('.notice').after(block);
+ }
+ populateTypeSelects=function(){
+   fields();
+   document.querySelectorAll('#parents option[value="mixed"]').forEach(o=>o.textContent='자동 선택 · 복습과 새 유형');
+   summary();
+ };
+ renderLog=function(){log();summary()};
+ if(page==='home')showHome();
+})();

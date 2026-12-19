@@ -324,3 +324,17 @@ html body svg.study-art:not(svg svg){display:inline-block;vertical-align:middle;
 .stamp-page b{font:28px/1.3 sans-serif}
 .stamp-page .earned b{color:#ffbd2e;text-shadow:0 2px #a75913}
 .stamp-page small{font-size:13px;margin-top:5px}
+
+#app .catalog-card,#parents .setting,#app .lab-study-card,.review-list{border-radius:20px;border:1px solid #ccded9;box-shadow:0 4px 0 #285d5110}
+#app .catalog-group h2,#parents h2,#parents h3{color:#175e55}
+#app .catalog-card.review-topic,.review-list{background:#fff8df;border:1px solid #ecc67b}
+#app .catalog-card.review-topic small{color:#71420b}
+#app .review-filter{margin:8px auto;display:block;min-height:44px}
+#app .review-filter[aria-pressed=true]{background:#195e56;color:white}
+#app .catalog-card[hidden],#app .catalog-group[hidden]{display:none!important}
+#parents{background:#f6fbf8;color:#23493f}
+#parents .setting,.review-list{padding:14px;margin:12px 0;min-width:0;word-break:keep-all}
+#parents .setting{background:white}
+#parents select{max-width:100%;min-width:0;border-radius:12px}
+.review-list h3,.review-list p{margin:4px 0}
+.review-list small{font-size:15px;line-height:1.5}
