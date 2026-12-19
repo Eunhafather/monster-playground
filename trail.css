@@ -282,3 +282,20 @@ html body svg.study-art:not(svg svg){display:inline-block;vertical-align:middle;
 .edge-board [role=button]:focus-visible{outline:none}
 .edge-board [role=button]:focus-visible .edge-ink{stroke:#742375;filter:drop-shadow(0 0 1px white)}
 #app .trail .edge-reset{appearance:none;box-shadow:none;background-color:#fff}
+
+#app .math-kit{max-width:480px;margin:12px auto;border:1px solid #acd7c8;border-radius:19px;background:#f3fbf6;color:#184f49;overflow:hidden}
+.math-kit summary{padding:13px;text-align:center;cursor:pointer;font-size:18px;background:#e2f5ea}
+.kit-row{display:grid;grid-template-columns:52px 1fr;align-items:center;padding:7px;gap:4px;text-align:center;font-size:16px}
+.kit-slots{background:#fff;border:1px solid #d0e6de;border-radius:12px;display:grid;grid-template-columns:repeat(var(--across),1fr);gap:3px;padding:6px;align-items:center;min-height:46px;box-shadow:inset 0 2px 3px #34636217}
+.kit-slots small{grid-column:1/-1;font-size:16px}
+.kit-slots i{width:min(100%,31px);aspect-ratio:1;justify-self:center;border-radius:50%;background:radial-gradient(circle at 31% 24%,white 7%,#83e0ce 11%,#229988 59%,#11655d 90%);box-shadow:0 2px 1px #145e4936}
+.kit-slots .gold{background:radial-gradient(circle at 31% 24%,white 7%,#ffe289 11%,#ffb333 59%,#ae5b0a 90%)}
+.kit-slots .paired{background:#dbece6;color:#14574e;display:grid;place-items:center;box-shadow:inset 0 0 0 1px #8fb9ad}
+.kit-slots .paired:before{content:"✓";font:bold clamp(10px,3vw,15px)/1 sans-serif}
+#app .math-kit p{margin:5px 8px 10px;font-size:16px;text-align:center;word-break:keep-all}
+.kit-tools:not([hidden]){display:flex;gap:5px;padding:0 7px 10px}
+#app .kit-tools button{flex:1;padding:6px 2px;min-height:44px;font-size:15px;word-break:keep-all;background:white;color:#16594e;border:1px solid #a1cabf;border-radius:12px;box-shadow:0 2px #bddbd1}
+#app .kit-tools button:first-child{background:#14665a;color:white}
+#app .kit-tools button:disabled{opacity:.55}
+#app .trail .math-kit ~ .bank-options .quantity-choice{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center;width:100%}
+#app .trail .math-kit ~ .bank-options .quantity-drawing{min-width:0;max-width:100%}

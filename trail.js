@@ -538,3 +538,55 @@ nextRound=function(){
    reset.onclick=()=>Array.from(layer.children).forEach(el=>el.setAttribute('aria-pressed','false'));
  };
 })();
+
+// Optional manipulatives. Practice never changes a question or its answer.
+(()=>{
+ const decorate=decorateQuestion, progressByQuestion=new WeakMap();
+ decorateQuestion=function(){
+   decorate();
+   const panel=app.querySelector('.trail.math'),q=session?.deck[session.index];
+   if(!panel||panel.querySelector('.math-kit')||!q)return;
+   const id=q.catalogId,compare=['m08','m29','m30'].includes(id);
+   if(!compare&&!['m05','m06','m15','m16','m18','m20','m21'].includes(id))return;
+   const options=panel.querySelector('.bank-options');
+   if(!options)return;
+   const {a,b,vals}=q.meaning,sub=['m06','m16','m21'].includes(id);
+   const values=id==='m29'?q.options.map(o=>o.count):id==='m08'?vals:[a,b];
+   if(!values?.every(n=>Number.isInteger(n)&&n>=0))return;
+   const limit=compare?Math.min(...values):b;
+   const state=progressByQuestion.get(q)||{step:0,open:false};
+   progressByQuestion.set(q,state);
+   const kit=document.createElement('details');
+   kit.className='math-kit';
+   const action=id==='m29'?'묶기':compare?'짝짓기':sub?'빼기':'더하기';
+   kit.innerHTML='<summary>'+ (compare?'나란히 놓고 비교해 볼까?':sub?'하나씩 덜어 볼까?':'하나씩 합쳐 볼까?')+'</summary><div class="kit-work"></div><p role="status"></p><div class="kit-tools"><button type="button">하나씩 '+action+'</button><button type="button">한 번에 '+action+'</button><button type="button">처음으로</button></div>';
+   options.before(kit);
+   kit.open=state.open;
+   kit.ontoggle=()=>state.open=kit.open;
+   const work=kit.querySelector('.kit-work'),buttons=kit.querySelectorAll('button');
+   const cols=compare&&Math.max(...values)>20?10:5;
+   work.style.setProperty('--across',cols);
+   const row=(name,n,kind)=>{
+     const dots=Array.from({length:n},(_,i)=>{
+       const tone=compare?(i<state.step?'paired':''):kind==='away'||(!sub&&i>=a)?'gold':'';
+       return '<i class="'+tone+'"></i>';
+     }).join('');
+     return '<div class="kit-row"><strong>'+name+'</strong><div class="kit-slots" aria-hidden="true">'+(dots||'<small>0개</small>')+'</div></div>';
+   };
+   function paint(step){
+     state.step=step;
+     work.innerHTML=compare?values.map((v,i)=>row(id==='m29'?(i+1)+'번':i?'오른쪽':'왼쪽',v)).join(''):
+       row('내 것',sub?a-step:a+step)+row(sub?'준 것':'더할 것',sub?step:b-step,'away');
+     kit.querySelector('p').textContent=compare?
+       (step===limit?'남은 구슬이 있는지 살펴봐!':step?(step+(id==='m29'?'묶음':'짝')+'을 찾았어!'):'같은 자리끼리 살펴봐!'):
+       (step===limit?'내 것에 구슬이 몇 개 있는지 세어 봐!':b+'개 중 '+step+'개를 '+(sub?'덜었어!':'옮겼어!'));
+     buttons[0].disabled=buttons[1].disabled=step>=limit;
+     buttons[2].disabled=!step;
+     if(!limit)kit.querySelector('.kit-tools').hidden=true;
+   }
+   buttons[0].onclick=()=>paint(state.step+1);
+   buttons[1].onclick=()=>paint(limit);
+   buttons[2].onclick=()=>paint(0);
+   paint(state.step);
+ };
+})();
