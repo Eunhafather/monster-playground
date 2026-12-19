@@ -313,3 +313,6 @@ html body svg.study-art:not(svg svg){display:inline-block;vertical-align:middle;
  #app .word-deck.wide-words .choice:has(.foodname){display:grid;grid-template-columns:32% 1fr}
  #app .word-deck.wide-words .foodname{border:0}
 }
+#answerDialog .buddy-line{word-break:keep-all;line-height:1.5}
+#answerDialog .buddy-face{display:inline-block;margin-right:6px;font:22px/1 system-ui;vertical-align:middle}
+#answerDialog[data-result=wrong] .buddy-line{color:#805020;background:#fff6dc;border-radius:16px;padding:8px}

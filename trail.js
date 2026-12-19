@@ -609,3 +609,32 @@ nextRound=function(){
    });
  };
 })();
+
+// Per-question encouragement without adding speech.
+(()=>{
+ const hint=giveHint,grade=nextRound,retries=new WeakSet(),helped=new WeakSet();
+ giveHint=function(){
+   hint();
+   const q=session?.deck[session.index],label=app.querySelector('.professor-hint .professor-label');
+   if(!q||session.solved)return;
+   helped.add(q);
+   if(label)label.textContent=label.textContent.split(' · ')[0]+' · '+(q.kind==='order'?'순서대로 가 보자!':q.mode==='math'?'같이 생각해 볼까?':'단서를 찾아보자!');
+ };
+ nextRound=function(){
+   const prev=answerResult;
+   grade();
+   const line=document.querySelector('#answerDialog[open] .buddy-line');
+   if(!line||!answerResult||answerResult===prev)return;
+   const q=session.deck[session.index],win=answerResult.correct;
+   if(!win){
+     line.textContent=q.kind==='order'?'어디서 순서가 바뀌었을까?':q.kind==='drag'?'옮긴 개수를 같이 세어 보자!':q.mode==='math'?'천천히 다시 살펴보자. 나도 같이 할게!':'헷갈려도 괜찮아. 단서를 같이 찾아보자!';
+     retries.add(q);
+   }else if(retries.has(q))line.textContent='다시 도전해서 해냈구나!';
+   else if(helped.has(q))line.textContent='힌트를 잘 써서 답을 찾았네!';
+   else if(session.index===session.deck.length-1)line.textContent='마지막 문제까지 해냈어!';
+   const face=document.createElement('span');
+   face.className='buddy-face';face.ariaHidden='true';
+   face.textContent=win?(retries.has(q)?'🤩':'😄'):'🧐';
+   line.prepend(face);
+ };
+})();
