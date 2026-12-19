@@ -297,8 +297,6 @@ html body svg.study-art:not(svg svg){display:inline-block;vertical-align:middle;
 #app .kit-tools button{flex:1;padding:6px 2px;min-height:44px;font-size:15px;word-break:keep-all;background:white;color:#16594e;border:1px solid #a1cabf;border-radius:12px;box-shadow:0 2px #bddbd1}
 #app .kit-tools button:first-child{background:#14665a;color:white}
 #app .kit-tools button:disabled{opacity:.55}
-#app .trail .math-kit ~ .bank-options .quantity-choice{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center;width:100%}
-#app .trail .math-kit ~ .bank-options .quantity-drawing{min-width:0;max-width:100%}
 
 #app .word-deck .choice{position:relative;gap:6px;padding:10px 4px;min-width:0;min-height:104px}
 #app .word-deck .bank-choice-art{background:radial-gradient(ellipse,var(--wash) 46%,transparent 72%);border-radius:15px;width:100%;min-height:68px;height:auto}
@@ -338,3 +336,16 @@ html body svg.study-art:not(svg svg){display:inline-block;vertical-align:middle;
 #parents select{max-width:100%;min-width:0;border-radius:12px}
 .review-list h3,.review-list p{margin:4px 0}
 .review-list small{font-size:15px;line-height:1.5}
+
+/* Keep the picture and number in the same available card width. */
+#app .trail .zero-story-steps>div,#app .trail .zero-story-steps .quantity-drawing,#app .trail .zero-story-steps .choice-habitat{min-width:0;max-width:100%}
+@media(max-width:540px){
+ #app .trail .bank-options:not(.two) .quantity-choice{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center;width:100%}
+ #app .trail .bank-options:not(.two) .quantity-drawing{min-width:0;max-width:100%}
+ #app .trail .bank-options:not(.two) .quantity-choice>.bank-value{width:auto;min-width:32px}
+ #app .trail .zero-story-steps>div{width:100%}
+ #app .word-deck .choice:focus-visible,#app .catalog-card:focus-visible{outline:3px solid #194f78;outline-offset:-4px}
+}
+@media(prefers-reduced-motion:reduce){
+ .stamp-page *,.word-deck .option-card,.math-kit *{transition:none!important}
+}
