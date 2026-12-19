@@ -496,3 +496,45 @@ nextRound=function(){
    ][i];
  };
 })();
+
+// Geometry tools keep the original question coordinates and answer state.
+(()=>{
+ const draw=bankShape;
+ bankShape=(...args)=>draw(...args).replace(/(<(?:circle|rect|path) [^>]+\/>)/,piece=>
+   piece+'<g fill="none" pointer-events="none" stroke="white" stroke-opacity=".56" stroke-width="3" transform="translate(5 5) scale(.9)">'+piece+'</g>');
+ const decorate=decorateQuestion;
+ decorateQuestion=function(){
+   decorate();
+   const svg=app.querySelector('.trail .bank-scene svg:has(> polygon)');
+   if(!svg||svg.classList.contains('edge-board'))return;
+   const polygon=svg.querySelector('polygon'), points=Array.from(polygon.points);
+   svg.classList.add('edge-board');
+   svg.removeAttribute('aria-hidden');
+   svg.setAttribute('role','group');
+   svg.setAttribute('aria-label','변을 눌러 표시해 봐!');
+   const reset=document.createElement('button');
+   reset.type='button';
+   reset.className='edge-reset';
+   reset.textContent='표시 지우기';
+   svg.after(reset);
+   const ns=svg.namespaceURI;
+   const layer=document.createElementNS(ns,'g');
+   layer.setAttribute('transform',polygon.getAttribute('transform'));
+   svg.append(layer);
+   points.forEach(({x,y},i)=>{
+     const b=points[(i+1)%points.length];
+     const edge=document.createElementNS(ns,'g');
+     edge.setAttribute('role','button');
+     edge.setAttribute('tabindex','0');
+     edge.setAttribute('aria-label',(i+1)+'번째 변');
+     edge.setAttribute('aria-pressed','false');
+     const path='M'+x+' '+y+'L'+b.x+' '+b.y;
+     edge.innerHTML='<path d="'+path+'" stroke="transparent" stroke-width="22"/><path class="edge-ink" d="'+path+'"/><circle cx="'+x+'" cy="'+y+'" r="2.5" fill="white" stroke="#234864"/>';
+     const toggle=()=>edge.setAttribute('aria-pressed',String(edge.getAttribute('aria-pressed')!=='true'));
+     edge.onclick=toggle;
+     edge.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();if(!e.repeat)toggle()}};
+     layer.append(edge);
+   });
+   reset.onclick=()=>Array.from(layer.children).forEach(el=>el.setAttribute('aria-pressed','false'));
+ };
+})();
