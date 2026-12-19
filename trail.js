@@ -206,7 +206,75 @@ const pictures={
  pencil:'<g transform="rotate(42 50 50)">'+rect(37,4,26,73,4,sun)+rect(37,4,26,14,4,'#f0827c')+rect(37,17,26,8,1,'#aec3ce')+rect(54,25,9,52,0,'#ef9929')+shape('M37 77L50 98L63 77','#e4ad76')+shape('M45 90L50 98L55 90',navy)+'</g>',
  pen:'<g transform="rotate(42 50 50)">'+rect(39,5,22,78,6,'#367fc2')+rect(37,3,26,36,6,navy)+rect(41,9,5,34,2,'#a1ddef')+line('M40 40H60',sun,5)+shape('M39 78H61L50 98','#93a7b7')+line('M50 92V97',navy,3)+'</g>'
 };
-const byIcon=new Map(WORDS.filter(w=>pictures[w.key]).map(w=>[w.icon.replaceAll('\ufe0f',''),w]));
+const red='#e95d51',blue='#408dc9',glass='#bdeaf1',brown='#a96438',mint='#3bb89e';
+const wheels=(a,b,y)=>[a,b].map(x=>oval(x,y,12,12,navy)+oval(x,y,6,6,'#f9f6eb')+oval(x,y,3,3,'#7197ae')).join('');
+const wake=shape('M6 59H96L78 83H25Z',navy)+shape('M11 66H91L87 72H16Z',red)+line('M6 85q8 7 15 0t15 0t15 0t15 0t15 0t15 0',blue,5);
+const cloud=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})">${oval(19,29,19,17,c)+oval(40,21,21,21,c)+oval(61,30,16,15,c)+rect(17,25,44,21,7,c)}</g>`;
+const ray=Array.from({length:8},(_,i)=>`<path d="M50 8V16" transform="rotate(${45*i} 50 50)" stroke="#f39724" stroke-width="6" stroke-linecap="round"/>`).join('');
+const flake=Array.from({length:6},(_,i)=>`<path d="M50 50V14M41 21L50 30L59 21" transform="rotate(${60*i} 50 50)" stroke="#478bc0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
+Object.assign(pictures,{
+ car:shape('M8 52L17 49L31 27Q34 22 44 22H62Q69 22 84 48L94 54V72H6Z',red)+rect(4,57,92,17,7,'#ca4444')+shape('M25 47L37 29H48V47ZM54 29H63L76 47H54Z',glass)+rect(80,52,13,7,3,paper)+wheels(25,76,73),
+ bus:rect(5,17,90,60,9,'#efa838')+rect(5,21,90,39,7,sun)+[11,30,49,68].map(x=>rect(x,26,16,22,3,navy)+rect(x+2,28,12,17,2,glass)).join('')+line('M7 58H93',brown,4)+rect(81,63,12,6,2,paper)+wheels(24,74,75),
+ train:rect(7,15,47,9,4,red)+rect(12,23,37,41,3,blue)+rect(19,29,22,21,3,glass)+rect(65,28,13,28,3,navy)+rect(60,24,23,8,3,red)+rect(46,43,42,24,6,mint)+rect(6,62,87,10,4,'#f4ad32')+wheels(22,52,74)+oval(78,76,10,10,navy)+oval(78,76,5,5,paper)+oval(67,13,7,6,'#95aec7')+oval(52,8,5,4,'#aac6db'),
+ bike:[23,78].map(x=>oval(x,67,19,19,navy)+oval(x,67,14,14,'#f6fbfd')).join('')+line('M23 67L38 39L49 67H23M49 67L68 38H38M78 67L65 23H76',red,5)+line('M36 37L32 28M25 28H41M66 23H77',navy,5)+oval(49,67,5,5,sun),
+ plane:'<g transform="rotate(-28 50 50)">'+shape('M33 49L23 11H35L63 48M35 53L23 89H35L65 53',blue)+shape('M4 23H14L29 41H78Q92 41 98 53Q88 64 19 60L9 55Z','#88cbea')+shape('M4 23H14L25 38H7Z',red)+[36,48,60,72].map(x=>oval(x,49,3,3,navy)).join('')+line('M21 58H84',blue,3)+'</g>',
+ rocket:'<g transform="rotate(33 50 50)">'+shape('M50 98Q27 68 50 64Q73 68 50 98',sun)+shape('M40 44Q15 58 22 79L51 64L78 79Q85 58 60 44',red)+shape('M35 72Q26 29 50 4Q74 29 65 72Z','#91cbe1')+shape('M35 27Q42 8 50 4Q60 11 65 27Z',red)+oval(50,43,12,12,navy)+oval(50,43,8,8,glass)+'</g>',
+ boat:line('M48 10V60',brown)+shape('M43 14L9 54H43Z',red)+shape('M53 17V54H88Z',sun)+wake,
+ ship:rect(29,10,13,30,2,red)+rect(49,10,13,30,2,red)+rect(17,29,54,20,4,blue)+rect(12,43,73,17,3,mint)+[20,35,50,65].map(x=>rect(x,48,9,7,2,paper)).join('')+wake,
+ hat:shape('M8 63Q8 21 44 21Q76 21 80 63Z',blue)+shape('M40 21Q70 23 80 63H49Q52 35 40 21','#285a9d')+oval(43,21,6,4,navy)+shape('M9 63H80L98 74Q86 85 48 71H10Z',navy)+oval(30,45,10,10,sun),
+ shirt:shape('M5 31L34 12Q49 27 66 12L95 31L81 52L72 46V89H28V46L19 52Z',mint)+line('M34 14Q50 39 66 14M31 79H69',paper,5)+rect(51,39,15,14,3,'#217b71'),
+ coat:shape('M33 22Q30 4 50 4Q70 4 67 22L88 32L97 77L80 82L73 54V94H27V54L20 82L3 77L12 32Z',red)+shape('M32 21L50 42L68 21L59 13H41Z',navy)+line('M50 41V92M31 72L41 65M59 65L69 72',paper,4)+line('M14 47L23 49M77 49L86 47M30 51H70', '#b53943',4),
+ shoe:shape('M7 39Q19 49 34 32L69 54Q94 53 96 69V78H5Z',blue)+line('M8 76H93',navy,7)+line('M39 40L33 49M50 46L44 55M60 52L54 61',paper,5)+shape('M10 53L29 65H10Z',sun),
+ boot:shape('M17 16H62L59 59Q91 56 91 83H16Z',sun)+rect(13,10,53,12,4,'#e89b24')+rect(13,80,81,10,4,navy)+line('M29 31V60',paper,5),
+ sock:shape('M23 9H65V55C105 62 88 100 56 87L24 74Z',red)+rect(19,9,50,17,4,'#ffc745')+line('M25 35H63M25 47H63',paper,6)+oval(76,74,12,14,sun),
+ bed:rect(5,46,90,26,5,brown)+rect(9,42,81,20,4,glass)+rect(16,32,29,14,6,paper)+rect(43,36,47,28,5,blue)+rect(4,18,10,65,4,brown)+rect(87,41,10,42,4,brown),
+ chair:rect(18,8,59,41,10,brown)+rect(25,14,45,26,6,'#e4a86c')+rect(16,50,10,43,3,brown)+rect(73,50,10,43,3,brown)+rect(10,46,80,17,6,mint)+line('M25 76H74',brown,5),
+ cup:rect(48,36,47,40,12,blue)+rect(63,43,24,25,7,'#e8f5ff')+shape('M9 26H75V71Q75 89 42 89Q9 89 9 71Z',blue)+oval(42,26,33,9,glass)+oval(42,26,28,6,navy)+line('M20 43V65',glass,5),
+ door:rect(15,6,70,89,3,brown)+rect(22,12,56,83,2,'#e6ac6d')+rect(29,19,41,33,3,'#bb7944')+rect(29,68,41,18,3,'#bb7944')+oval(65,59,5,5,sun),
+ umbrella:line('M50 10V80Q50 99 35 89L32 84',navy,5)+shape('M4 56Q8 14 50 14Q92 14 96 56Q79 44 65 56Q50 44 35 56Q20 44 4 56',red)+shape('M35 56Q36 20 50 14Q64 20 65 56Q50 44 35 56',sun),
+ clock:oval(50,50,44,44,mint)+oval(50,50,36,36,paper)+line('M50 21V50L68 60',navy,6)+oval(50,50,5,5,red),
+ sunny:ray+oval(50,50,25,25,'#ffad26')+oval(48,47,21,21,sun),
+ cloudy:cloud(5,14,.85,'#7993b2')+cloud(19,33,1,'#aec4d7'),
+ rainy:cloud(11,9,1,'#7795b4')+[29,51,73].map(x=>line(`M${x} 63l-6 14M${x+10} 72l-5 13`,blue,5)).join(''),
+ snowy:flake,
+ windy:line('M7 37H63C89 37 79 9 63 20M15 51H84M8 65H55Q78 68 58 84','#5499ae',6)+shape('M9 17Q29 9 38 28Q20 32 9 17M71 63Q89 58 95 80Q74 80 71 63',green)
+});
+const oldWeather=weatherSituation;
+weatherSituation=function(s){
+ const winter=s.weather==='snowy',autumn=s.weather==='windy',wet=s.weather==='rainy';
+ const sky=winter?'#cfe4f5':autumn?'#ffedcb':wet?'#c2d7e8':'#bdeaff';
+ const lawn=winter?'#faffff':autumn?'#efc273':wet?'#90c7b6':'#b9df83';
+ const crown=winter?'#5e968c':autumn?'#ed9349':wet?'#589d87':'#88bd57';
+ const tree=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})">${rect(-6,-76,12,80,4,brown)+oval(0,-79,36,47,crown)+oval(-16,-61,27,29,crown)+oval(14,-67,31,32,crown)+line('M0 -31V-83M0 -51L-17 -64M0 -60L17 -74','#355c5555',5)+(winter?shape('M-36 -81Q-29 -132 0 -129Q33 -129 36 -81Q16 -104 7 -87Q-5 -104 -15 -82Q-22 -96 -36 -81','white'):'')}</g>`;
+ const backdrop=rect(0,0,480,280,20,sky)+shape('M0 180Q60 120 170 174T480 142V280H0Z',winter?'#e6f5ff':autumn?'#e8ab64':'#85bda1')+shape('M0 202Q126 174 246 196T480 183V280H0Z',lawn)+tree(54,213,.82)+tree(435,208,.73)+tree(387,222,.53)+oval(240,247,104,12,'#35615521');
+ const flakes=Array.from({length:11},(_,i)=>`<g transform="translate(${i*43} ${15+(i%3)*38}) scale(.3)">${flake}</g>`).join('');
+ return oldWeather(s).replace(/<rect width="480" height="280"[^>]*\/>/,backdrop).replace(/<g fill="#82acc8"[^>]*>.*?<\/g>/,flakes);
+};
+const oldLocation=bankLocation;
+bankLocation=function(loc,actor,anchor){
+ const distance=loc==='near'||loc==='far',side=loc==='left'||loc==='right';
+ let content=oldLocation(loc,actor,anchor);
+ if(distance){
+   const template=document.createElement('template');template.innerHTML=content;
+   const picture=template.content.querySelector('image');
+   template.content.querySelector('svg > g').setAttribute('transform',loc==='near'?'translate(139 143) scale(.59)':'translate(172 143) scale(.59)');
+   if(picture){
+     const near=loc==='near';
+     for(const [k,v] of Object.entries({width:85,height:98,x:near?45:0,y:100}))picture.setAttribute(k,v);
+   }
+   content=template.innerHTML;
+ }
+ const scene=rect(0,0,268,252,22,'#e7f5fd')+shape('M0 176Q110 164 268 176V252H0Z','#fcebc6')+line('M3 177H265','#ecce95',3);
+ let guides='';
+ if(distance||side){
+  const [x1,x2]=loc==='near'?[130,139]:loc==='far'?[85,172]:side?(loc==='left'?[105,121]:[134,153]):[0,0];
+  guides=`<path d="M${x1} 212v15m0 -7H${x2}m0 -8v15" fill="none" stroke="#977142" stroke-width="4" stroke-linecap="round"/>`;
+ }
+ return content.replace('</defs>','</defs>'+scene+guides);
+};
+
+
+const byIcon=new Map([...WORDS,...WEATHER].filter(w=>pictures[w.key]).map(w=>[w.icon.replaceAll('\ufe0f',''),w]));
 function illustrate(root){
  if(!root)return;
  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);

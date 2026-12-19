@@ -163,3 +163,40 @@ html body svg.study-art:not(svg svg){display:inline-block;vertical-align:middle;
 #app .trail .bundle-apples{padding:2px}
 #app .trail .bank-scene:has(.fruit-chart){padding:6px 0}
 }
+/* Lesson scenes */
+#app .trail.english:is([data-lesson="e09"],[data-lesson="e17"]){--wash:#e5f5ff;--ink:#275e81;--ring:#3783aa}
+#app .trail.english:is([data-lesson="e06"],[data-lesson="e19"],[data-lesson="e20"],[data-lesson="e21"],[data-lesson="e22"],[data-lesson="e41"]){--wash:#fff1d7;--ink:#75522a;--ring:#b76c29}
+#app .trail.english:is([data-lesson="e04"],[data-lesson="e45"],[data-lesson="e46"]){--wash:#efeafa;--ink:#684782;--ring:#9162ab}
+#app .trail.english[data-lesson="e15"]{--wash:#e0f6f0;--ink:#155e58;--ring:#28847b}
+#app .trail .weather-situation.bank-scene{padding:0;margin:12px auto!important;border-radius:20px;box-shadow:0 4px #32596a18}
+#app .trail .social-scene{border-radius:18px;background:linear-gradient(0deg,#c5e49b 0 19%,transparent 19%),radial-gradient(ellipse at 93% 72%,#83bf88 0 13%,transparent 13.5%),radial-gradient(ellipse at 7% 78%,#99d19c 0 18%,transparent 18.5%),linear-gradient(#b8e9fb,#f8fff7 84%)}
+#app .trail .social-scene.social-night{background:radial-gradient(circle at 86% 40%,#ffedb4 0 6%,transparent 6.4%),linear-gradient(#374072,#947eb2 80%,#ddd2eb 80%)}
+#app .trail .social-bubble{border:2px solid #65979c;box-shadow:0 4px 0 #1d59671c;color:#183e5b}
+#app .trail .social-person small{color:#293a58;background:#fffef4;border-radius:24px;display:inline-block;padding:3px 10px;line-height:1.3}
+#app .trail .social-floor{background:#2f70472b;left:10%;right:10%;bottom:26px}
+#app .trail .social-person>img{filter:drop-shadow(0 4px 1px #2b4b5424)}
+#app .trail .bank-location.realistic-location svg{border-radius:14px}
+#app .trail.english:is([data-lesson="e15"],[data-lesson="e17"],[data-lesson="e09"]) .bank-icon{font-size:clamp(52px,15vw,100px)!important;max-width:100%}
+#app .trail.english:is([data-lesson="e15"],[data-lesson="e17"],[data-lesson="e09"]) .foodname{font-size:clamp(16px,4vw,23px);overflow-wrap:anywhere}
+@media(max-width:540px){
+#app .trail.english:is([data-lesson="e06"],[data-lesson="e41"]) .bank-options{grid-template-columns:1fr;gap:10px}
+#app .trail.english:is([data-lesson="e06"],[data-lesson="e41"]) .bank-options .choice{display:grid;grid-template-columns:44% minmax(0,1fr);align-items:center;gap:6px;min-height:0;padding:6px}
+#app .trail.english:is([data-lesson="e06"],[data-lesson="e41"]) .bank-options :is(.bank-choice-art,.location-word-picture,.realistic-location){height:92px!important;min-height:0;padding:0}
+#app .trail.english:is([data-lesson="e06"],[data-lesson="e41"]) .foodname{font-size:17px;line-height:1.35;margin:0}
+#app .trail.english:is([data-lesson="e19"],[data-lesson="e20"],[data-lesson="e21"],[data-lesson="e22"]) .bank-location{height:auto;aspect-ratio:268/252}
+}
+@media(max-width:540px){
+#app .trail.english[data-lesson="e41"] .option-card{display:grid;grid-template-columns:minmax(0,1fr) 44px}
+#app .trail.english[data-lesson="e41"] .expression-listen{height:100%;width:44px;border:0;border-left:1px solid #f0dbb8}
+#app .trail.english[data-lesson="e41"] .bank-options .choice{grid-template-columns:40% minmax(0,1fr)}
+#app .trail.english[data-lesson="e41"] .bank-options :is(.bank-choice-art,.location-word-picture,.realistic-location){height:82px!important}
+#app .trail.english[data-lesson="e41"] .bank-scene>.bank-location{height:160px}
+#app .trail.english .bank-scene:has(.social-scene){padding:6px}
+#app .trail.english .bank-scene .social-scene{height:232px}
+#app .trail.english .bank-scene .social-person>img{height:108px!important}
+#app .trail.english .bank-options:has(.social-scene) .social-scene{height:217px}
+#app .trail.english .bank-options:has(.social-scene) .social-person>img{height:94px!important}
+#app .trail.english .bank-options:has(.social-scene) .social-bubble .bank-text{font-size:19px}
+#app .trail.english .social-wave{bottom:84px}
+#app .trail.english .social-received-item{bottom:57px;font-size:34px}
+}
