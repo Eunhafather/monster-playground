@@ -663,3 +663,39 @@ nextRound=function(){
      panel.querySelector('.stamp-page h3').textContent='새 도장을 받았어! '+panel.querySelector('.stamp-page h3').textContent;
  };
 })();
+
+// Track independent first attempts by age, subject and topic.
+(()=>{
+ const choose=chooseTypes,grade=nextRound,attempted=new WeakSet(),assisted=new WeakSet(),hint=giveHint;
+ giveHint=function(){
+   if(session&&!session.solved)assisted.add(session.deck[session.index]);
+   hint();
+ };
+ nextRound=function(){
+   const previous=answerResult;
+   grade();
+   if(!answerResult||previous===answerResult)return;
+   const q=session.deck[session.index];
+   if(attempted.has(q)||!q.catalogId)return;
+   attempted.add(q);
+   const data=store.settings.practice??={};
+   const key=[session.level,session.mode,q.catalogId].join(':');
+   const need=data[key]?.need||0;
+   if(!answerResult.correct)data[key]={need:2,at:Date.now()};
+   else if(need&&!assisted.has(q)){
+     if(need===1)delete data[key];
+     else data[key]={need:need-1,at:data[key].at};
+   }
+   save();
+ };
+ chooseTypes=function(mode){
+   const ids=choose(mode),age=ageFor(mode),data=store.settings.practice||{};
+   const free=roundFields(mode).findIndex(k=>store.settings[k]==='mixed'||!store.settings[k]);
+   if(free<0)return ids;
+   const info=id=>data[age+':'+mode+':'+id];
+   const review=BANK_CATALOG[age][mode].map(o=>o.id).filter(id=>info(id)?.need>0)
+     .sort((a,b)=>info(a).at-info(b).at)[0];
+   if(review&&!ids.includes(review))ids[free]=review;
+   return ids;
+ };
+})();
