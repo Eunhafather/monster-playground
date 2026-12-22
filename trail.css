@@ -25,7 +25,7 @@ body:has(.trail-top) .top{margin-bottom:4px;padding-block:8px}
 #app .trail .toolbar button{min-height:44px;font-size:16px;padding:6px 14px;border-radius:15px}
 #app .trail .hintbtn{display:flex;align-items:center;gap:6px;color:#77521c;background:#fff1c5;border:1px solid #eed585}
 .tip-friend img{display:block;width:34px;height:34px;object-fit:contain}
-.trail #speechLine:empty,.trail .feedback:has(#nextBtn[hidden]) #feedbackText:empty,.trail .feedback:has(#nextBtn[hidden]):has(#feedbackText:empty){display:none}
+.trail #meaningLine:empty,.trail .feedback:has(#nextBtn[hidden]) #feedbackText:empty,.trail .feedback:has(#nextBtn[hidden]):has(#feedbackText:empty){display:none}
 #app .trail>.bank-scene,#app .trail .math-scene{background:var(--wash);border:0;border-radius:23px;margin:10px auto 16px;padding:clamp(10px,2vw,20px)}
 #app .trail .grade-clock{max-width:100%;width:min(230px,50vw);filter:drop-shadow(0 5px 0 #19565133)}
 #app .trail .quantity-question-scene{width:100%}
@@ -36,7 +36,6 @@ body:has(.trail-top) .top{margin-bottom:4px;padding-block:8px}
 #app .trail .bank-options .option-card.selected-answer,#app .trail .number.selected-answer{border-color:var(--ring);background:var(--wash);box-shadow:0 4px 0 var(--ring);transform:translateY(-2px)}
 #app .trail .bank-options .option-card.hinted{outline:3px dashed #3376ab;outline-offset:-4px}
 #app .trail .bank-options .option-card.correct{background:#dcf9db;border-color:#448556}
-#app .trail .expression-listen{background:var(--wash);color:var(--ink);font-size:20px;min-height:40px}
 #app .trail .feedback{background:transparent;padding:0;min-height:0;margin:18px 0 0}
 #app .trail #nextBtn{border-radius:17px;background:var(--ink);box-shadow:0 4px 0 #153b4a;color:white;min-width:min(200px,100%)}
 #app .trail.counting .choice,#app .trail.counting .bank-choice-art{min-height:0;height:auto;padding:6px}
@@ -186,8 +185,6 @@ html body svg.study-art:not(svg svg){display:inline-block;vertical-align:middle;
 #app .trail.english:is([data-lesson="e19"],[data-lesson="e20"],[data-lesson="e21"],[data-lesson="e22"]) .bank-location{height:auto;aspect-ratio:268/252}
 }
 @media(max-width:540px){
-#app .trail.english[data-lesson="e41"] .option-card{display:grid;grid-template-columns:minmax(0,1fr) 44px}
-#app .trail.english[data-lesson="e41"] .expression-listen{height:100%;width:44px;border:0;border-left:1px solid #f0dbb8}
 #app .trail.english[data-lesson="e41"] .bank-options .choice{grid-template-columns:40% minmax(0,1fr)}
 #app .trail.english[data-lesson="e41"] .bank-options :is(.bank-choice-art,.location-word-picture,.realistic-location){height:82px!important}
 #app .trail.english[data-lesson="e41"] .bank-scene>.bank-location{height:160px}

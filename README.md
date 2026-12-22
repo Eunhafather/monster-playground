@@ -3,3 +3,5 @@
 v0.33: eight opposite pairs (16 states) illustrated with accessible SVG scenes in both question and all choices. Also illustrates phrase-to-picture adjective choices, singular/plural nouns and location sentences. English wording, IDs, answer logic, captions, replay audio, sound fixes and records preserved. Phonics/alphabet/grammar-only options and read-word questions retain text-only targets to preserve their learning goals. SVGs are bundled offline.
 
 v0.51: storybook scenes (`scenes.js`, `scenes.css`) replace every emoji picture in questions, choices, hints and the answer dialog. Habitat and vehicle lessons use a neutral backdrop so the scene does not reveal the answer. Counting lessons 1 and 2 no longer ask about zero objects.
+
+v0.52: all speech removed (device text-to-speech, OpenAI voice link, listen buttons, voice settings). Tapping an English choice still shows its Korean meaning as text.

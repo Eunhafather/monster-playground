@@ -21,7 +21,7 @@
    if(q.kind!=='drag')head.querySelector('.helper')?.remove();
    const hint=panel.querySelector('#hintBtn');
    if(hint)hint.innerHTML=art(others()[0],'tip-friend')+'힌트';
-   const note=panel.querySelector('#speechLine');
+   const note=panel.querySelector('#meaningLine');
    if(note)note.textContent='';
    const msg=panel.querySelector('#feedbackText');
    if(msg?.textContent==='보기를 골라요.')msg.textContent='';
@@ -347,7 +347,7 @@ nextRound=function(){
    for(const item of items)item.addEventListener('click',update);
    bar.querySelector('button').onclick=()=>{
      if(locked())return;
-     stopSpeech();session.counted=[];
+     session.counted=[];
      for(const item of items){item.classList.remove('counted');item.querySelector('small').textContent=''}
      update();
    };
@@ -611,7 +611,7 @@ nextRound=function(){
  };
 })();
 
-// Per-question encouragement without adding speech.
+// Per-question encouragement.
 (()=>{
  const hint=giveHint,grade=nextRound,retries=new WeakSet(),helped=new WeakSet();
  giveHint=function(){
@@ -714,7 +714,7 @@ nextRound=function(){
      const card=app.querySelector('.lab-study-card.'+mode);
      if(!card)continue;
      const n=reviews(mode).length;
-     card.querySelector('.lab-desc').textContent=n?'다시 연습할 유형이 '+n+'개 있어!':mode==='math'?'그림을 보며 수를 세어 볼까?':'그림과 소리로 단어를 찾아보자!';
+     card.querySelector('.lab-desc').textContent=n?'다시 연습할 유형이 '+n+'개 있어!':mode==='math'?'그림을 보며 수를 세어 볼까?':'그림과 글자로 단어를 찾아보자!';
    }
  };
  showCatalog=function(mode){
