@@ -1,0 +1,15 @@
+/* Full-width storybook pictures in choice cards. */
+#app .trail .bank-options .story-scene{display:block;width:100%!important;height:auto!important;max-width:none!important;max-height:none!important;aspect-ratio:6/5;border-radius:12px;overflow:hidden;filter:none}
+#app .trail .bank-options .choice:has(.story-scene){padding:8px 8px 12px!important;gap:8px}
+#app .trail .bank-options .bank-choice-art:has(.story-scene){background:none;width:100%;height:auto!important;min-height:0;padding:0}
+#app .trail .bank-options.two:has(.story-scene){max-width:620px;margin-inline:auto}
+#app .trail .role-scene .story-scene{width:min(260px,80%);border-radius:16px;margin:auto}
+#app .trail .role-scene{flex-direction:column;gap:10px}
+.professor-hint .story-scene{display:block;width:min(200px,100%)!important;height:auto!important;border-radius:12px;margin:auto}
+html body svg.story-mini.study-art:not(svg svg){border-radius:8px;filter:none}
+.hint-order svg.story-mini.study-art:not(svg svg){width:104px!important;height:87px!important}
+.possession-human svg.story-mini.study-art:not(svg svg){width:110px!important;height:92px!important;border-radius:14px}
+.buddy-face svg.study-art:not(svg svg){width:1.5em!important;height:1.5em!important}
+#app .trail .bank-icons:has(.story-sprite){font-size:clamp(46px,11vw,92px);gap:clamp(6px,2vw,22px);flex-wrap:nowrap;justify-content:center}
+#app .trail .bank-scene>.bank-icon:has(.story-sprite,.study-art){font-size:clamp(76px,16vw,112px)!important}
+.drop-piece .story-scene,.carry-piece .story-scene{display:block;width:100%!important;height:100%!important;min-width:64px;border-radius:10px}

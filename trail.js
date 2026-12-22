@@ -95,7 +95,7 @@ const oldHabitat=choiceHabitat;
 choiceHabitat=function(count,c,interactive=false,offset=0){
  const cols=count<=3?Math.max(1,count):count<=6?3:count<=8?4:5;
  const rows=Math.max(1,Math.ceil(count/cols));
- return oldHabitat(count,{...c,art:animals[c.item]||c.art},interactive,offset)
+ return oldHabitat(count,{...c,art:window.storyAnimal?.(c.item)||animals[c.item]||c.art},interactive,offset)
  .replace(/--columns:\d+/,`--columns:${cols};--rows:${rows}`);
 };
 const baseHabitat=habitatBackground;
@@ -274,6 +274,7 @@ bankLocation=function(loc,actor,anchor){
 };
 
 
+window.storyPictures=pictures;
 const byIcon=new Map([...WORDS,...WEATHER].filter(w=>pictures[w.key]).map(w=>[w.icon.replaceAll('\ufe0f',''),w]));
 function illustrate(root){
  if(!root)return;
