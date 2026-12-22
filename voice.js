@@ -5,7 +5,8 @@ const pieces=t=>norm(t).split(/(?<=[.!?])\s+/).filter(Boolean);
 const file=t=>'./voice/'+bankHash(t).toString(16).padStart(8,'0')+'.mp3';
 // In the reading lesson the word itself stays silent until it has been answered.
 const questionText=q=>q.catalogId==='e32'?q.phrase.replace(/Read the word: \w+\./,'Read the word.'):q.phrase;
-const optionText=(q,o)=>q.catalogId==='e32'?'':o.en;
+// The articles are read "uh" and "un"; the letter A keeps its own name, so they use separate clips.
+const optionText=(q,o)=>q.catalogId==='e32'?'':q.catalogId==='e34'?'article '+o.en:o.en;
 const answerText=q=>q.catalogId==='e48'?q.explanation:q.catalogId==='e32'?q.options.find(o=>o.id===q.correct).en:'';
 const enabled=()=>store.settings.voice!==false;
 const SILENCE='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';

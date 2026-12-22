@@ -13,3 +13,12 @@ html body svg.story-mini.study-art:not(svg svg){border-radius:8px;filter:none}
 #app .trail .bank-icons:has(.story-sprite){font-size:clamp(46px,11vw,92px);gap:clamp(6px,2vw,22px);flex-wrap:nowrap;justify-content:center}
 #app .trail .bank-scene>.bank-icon:has(.story-sprite,.study-art){font-size:clamp(76px,16vw,112px)!important}
 .drop-piece .story-scene,.carry-piece .story-scene{display:block;width:100%!important;height:100%!important;min-width:64px;border-radius:10px}
+/* Position scenes fill their cards */
+#app .trail .story-place.bank-location{height:auto!important;aspect-ratio:268/252;width:100%;max-width:none}
+#app .trail .story-place.bank-location>svg{display:block;width:100%!important;height:100%!important;border-radius:14px;overflow:hidden}
+#app .trail .bank-options .choice:has(>.bank-choice-art .story-place){padding:8px 8px 12px!important;gap:8px}
+#app .trail .bank-options .bank-choice-art:has(.story-place){background:none;height:auto!important;padding:0;min-height:0}
+#app .trail .location-word-picture{width:100%!important;height:auto!important;max-width:none}
+#app .trail .bank-scene>.story-place.bank-location{width:min(330px,78%);margin:auto}
+#app .trail .bank-options.two:has(.story-place){max-width:640px;margin-inline:auto}
+#app .trail.english .bank-options .choice:has(.story-place) .foodname{font-size:clamp(17px,3.4vw,24px);color:var(--ink)}

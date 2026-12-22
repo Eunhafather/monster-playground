@@ -291,6 +291,38 @@ for(const [k,v] of Object.entries(extra))words.set(k,v);
 const pictures=new Map([['👦',Q.he],['👧',Q.she],['🍱',R['점심밥']],['🏠',R['집에 오기']],['🍚',R['저녁밥']],['🌙',R['잠자기']],['🍳',R['아침밥']],['🏫',R['학교 가기']],...EMOTIONS.map(w=>[plainKey(w.icon),E[w.key]]),...BODY.map(w=>[plainKey(w.icon),D[w.key]]),...WEATHER.map(w=>[plainKey(w.icon),W[w.key]])]);
 const named={...E,...P,...D,...W};
 const lesson=()=>session?.deck?.[session.index]?.catalogId;
+// ---- position words (268 x 252): one cardboard box, one friend, one clear relation ----
+const FRIENDS_BY_ACTOR={leaf:'rabbit',sun:'cat',water:'bear',bulb:'rabbit',char:'cat',squirt:'bear'};
+const star=(x,y,k,c)=>p(`M${x} ${y-12*k}l${3.500*k} ${8*k} ${8.700*k} ${.900*k}-${6.500*k} ${5.800*k} ${1.900*k} ${8.500*k}-${7.600*k}-${4.400*k}-${7.600*k} ${4.400*k} ${1.900*k}-${8.500*k}-${6.500*k}-${5.800*k} ${8.700*k}-${.900*k}Z`,c);
+const carton=(x,y,k,c)=>g(`translate(${x} ${y}) scale(${k})`,p('M0 -66L26 -86H126L100 -66Z','#f2d29b')+p('M100 -66L126 -86V-20L100 0Z','#c08a4a')+r(0,-66,100,66,0,'#dda55f')+p('M42 -66L68 -86H82L58 -66V-42H42Z','#fbe8bd')+l('M0 -66H100M100 -66V0M100 -66L126 -86','#b67f41',1.600)+star(26,-24,1.050,c));
+const openBack=p('M60 158L84 132H216L198 158Z','#8f6234')+p('M60 158L84 132L58 118L30 142Z','#eec88c')+p('M198 158L216 132L246 120L232 146Z','#e3b372');
+const openFront=c=>p('M198 158L216 132V204L198 230Z','#c08a4a')+r(60,158,138,72,0,'#dda55f')+p('M60 158H198L190 180H50Z','#f2d29b')+l('M60 158V230M198 158V230','#b67f41',1.600)+star(129,208,1.250,c);
+const steps=c=>[[92,196,50,'#8fc7e8'],[142,160,50,'#ffcf5f'],[192,124,66,'#f58d7c']].map(([x,y,w,f])=>r(x,y,w,234-y,3,f)+r(x,y,w,7,3,'#ffffff','opacity=".55"')).join('')+l('M250 124V52','#8a5a3c',4)+p('M250 52L224 61L250 71Z',c);
+const playroom=r(0,0,268,252,0,'#fdeccb')+r(16,18,56,50,5,'#fff')+r(21,23,46,40,3,'#aee0f8')+p('M21 52Q42 40 67 52V63H21Z','#9bd47c')+r(42,23,4,40,0,'#fff')+r(0,176,268,76,0,'#e2b27c')+r(0,172,268,6,0,'#fff8ea')+l('M0 204H268M0 232H268','#d19f67',1.600);
+const lawnScene=r(0,0,268,252,0,'#aee3f8')+o(226,34,17,17,'#ffd552')+o(56,38,24,11,'#fff')+o(72,30,15,12,'#fff')+p('M0 138Q80 104 160 128T268 118V252H0Z','#a4d978')+p('M0 180Q100 160 268 182V252H0Z','#86c862');
+const shadow=(x,y,w)=>o(x,y,w,7,'#4a3a20','opacity=".17"');
+bankLocation=function(loc,actor,anchor='#4d87b5'){
+ const family=ACTOR_FAMILY[actor]||actor||store.friend;
+ // "Where is ...?" names a character, so that lesson keeps the named one.
+ const named=lesson()==='e41';
+ const buddy=(x,y,k)=>named?`<image href="${(EVOLUTION_LINES[family]||EVOLUTION_LINES.char).images[0]}" x="${x-52*k}" y="${y-100*k}" width="${104*k}" height="${102*k}" preserveAspectRatio="xMidYMax meet"/>`:g(`translate(${x-50*k} ${y-96*k}) scale(${k})`,S[FRIENDS_BY_ACTOR[actor]||'cat']);
+ const c=anchor;let art;
+ switch(loc){
+  case 'on':art=playroom+shadow(140,224,86)+carton(66,226,1.150,c)+shadow(139,140,34)+buddy(139,142,1.120);break;
+  case 'under':art=playroom+shadow(134,238,62)+buddy(134,240,1.150)+carton(68,named?134:152,named?1:1.120,c);break;
+  case 'in':art=playroom+shadow(134,232,92)+openBack+buddy(134,202,1.220)+openFront(c);break;
+  case 'left':art=playroom+shadow(192,228,64)+carton(134,230,.950,c)+shadow(66,234,40)+buddy(66,236,1.080);break;
+  case 'right':art=playroom+shadow(76,228,64)+carton(14,230,.950,c)+shadow(202,234,40)+buddy(202,236,1.080);break;
+  case 'near':art=lawnScene+shadow(214,226,48)+carton(168,228,.740,c)+shadow(122,230,34)+buddy(122,232,.880);break;
+  case 'far':art=lawnScene+[78,96,114,132,150].map((x,i)=>o(x,i%2?222:230,5.500,3.600,'#e9f4c9')).join('')+shadow(214,226,48)+carton(168,228,.740,c)+shadow(38,230,34)+buddy(38,232,.880);break;
+  case 'top':art=playroom+shadow(174,236,88)+steps(c)+buddy(218,127,.940);break;
+  case 'bottom':art=playroom+shadow(174,236,88)+steps(c)+shadow(46,234,36)+buddy(46,236,.940);break;
+  case 'between':art=lawnScene+shadow(48,226,46)+carton(4,228,.680,c)+shadow(222,226,46)+carton(180,228,.680,c)+shadow(135,232,34)+buddy(135,234,.900);break;
+  case 'outside':art=lawnScene+shadow(182,226,88)+carton(92,228,.680,c)+carton(180,228,.680,c)+shadow(42,232,34)+buddy(42,234,.900);break;
+  default:throw Error('Unknown position '+loc);
+ }
+ return `<div class="bank-location realistic-location story-place place-${loc}"><svg viewBox="0 0 268 252" aria-hidden="true" focusable="false">${art}</svg></div>`;
+};
 const oldVisual=bankVisual;
 bankVisual=function(option){
  if(option.visual!=='icon')return oldVisual(option);
