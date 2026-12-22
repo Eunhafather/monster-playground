@@ -1,0 +1,14 @@
+/* Question speaker button */
+#app .trail .task-head>div.has-voice{padding-right:clamp(70px,10vw,92px)}
+#app .trail .say-question{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:clamp(48px,7vw,62px);height:clamp(48px,7vw,62px);min-height:0;padding:0;border:0;border-radius:50%;display:grid;place-items:center;color:#fff;background:#f2883a;box-shadow:0 4px 0 #cf6a22;cursor:pointer;touch-action:manipulation}
+#app .trail .say-question:active{transform:translateY(calc(-50% + 3px));box-shadow:0 1px 0 #cf6a22}
+#app .trail .say-question:focus-visible{outline:3px solid #194f78;outline-offset:3px}
+#app .trail .say-question svg{width:66%;height:66%;overflow:visible}
+.say-question .wave{fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round}
+#app .trail .say-question.saying{background:#2c8f78;box-shadow:0 4px 0 #1c6b59}
+.say-question.saying .wave{animation:say-wave .9s ease-in-out infinite alternate}
+.say-question.saying .wave:last-child{animation-delay:.25s}
+@keyframes say-wave{from{opacity:.25}to{opacity:1}}
+.say-problem{margin:6px 0 0;font-size:15px;color:#a13c2f}.say-problem:empty{display:none}
+@media(prefers-reduced-motion:reduce){.say-question.saying .wave{animation:none}}
+@media(max-width:540px){#app .trail .task-head>div.has-voice{padding-right:64px}#app .trail .say-question{right:8px}}

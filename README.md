@@ -5,3 +5,5 @@ v0.33: eight opposite pairs (16 states) illustrated with accessible SVG scenes i
 v0.51: storybook scenes (`scenes.js`, `scenes.css`) replace every emoji picture in questions, choices, hints and the answer dialog. Habitat and vehicle lessons use a neutral backdrop so the scene does not reveal the answer. Counting lessons 1 and 2 no longer ask about zero objects.
 
 v0.52: all speech removed (device text-to-speech, OpenAI voice link, listen buttons, voice settings). Tapping an English choice still shows its Korean meaning as text.
+
+v0.53: recorded English narration (`voice.js`, `voice.css`, `voice/`). The speaker button reads the question; tapping a choice reads it. Clips were made with Kokoro-82M v1.0 (Apache-2.0), voice af_heart, speed 0.61 to 0.65 with a normal-speed first token, one file per sentence named by the FNV-1a hash of its text, and are cached on first use. Changing any English wording needs a new clip.
