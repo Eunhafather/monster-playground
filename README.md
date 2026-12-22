@@ -9,3 +9,5 @@ v0.52: all speech removed (device text-to-speech, OpenAI voice link, listen butt
 v0.53: recorded English narration (`voice.js`, `voice.css`, `voice/`). The speaker button reads the question; tapping a choice reads it. Clips were made with Kokoro-82M v1.0 (Apache-2.0), voice af_heart, speed 0.61 to 0.65 with a normal-speed first token, one file per sentence named by the FNV-1a hash of its text, and are cached on first use. Changing any English wording needs a new clip.
 
 v0.54: position lessons redrawn as storybook scenes; the articles a/an are read "uh"/"un" through their own clips. When a clip is replaced under the same name, bump VOICE in `sw.js`.
+
+v0.55: the speaker button also reads math questions, stories and equations in Korean. These clips were made with Supertonic 3 (model weights: Open RAIL-M), preset male voice sid 5, speed 0.85, and are named by the hash of the on-screen text.
