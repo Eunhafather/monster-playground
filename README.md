@@ -11,3 +11,5 @@ v0.53: recorded English narration (`voice.js`, `voice.css`, `voice/`). The speak
 v0.54: position lessons redrawn as storybook scenes; the articles a/an are read "uh"/"un" through their own clips. When a clip is replaced under the same name, bump VOICE in `sw.js`.
 
 v0.55: the speaker button also reads math questions, stories and equations in Korean. These clips were made with Supertonic 3 (model weights: Open RAIL-M), preset male voice sid 5, speed 0.85, and are named by the hash of the on-screen text.
+
+v0.56: each new question is read automatically (setting: `autoVoice`, on by default); the speaker button repeats it.

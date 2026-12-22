@@ -50,7 +50,7 @@ async function say(text,from){
   }
  }catch(e){
   if(mine!==turn)return;
-  problem(e.name==='NotAllowedError'?'소리 버튼을 한 번 더 눌러 주세요.':'소리를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.');
+  problem(e.name==='NotAllowedError'?'스피커 버튼을 눌러 주세요.':'소리를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.');
  }
  if(mine===turn){wake=null;show('');}
 }
@@ -90,6 +90,20 @@ openParents=quietly(openParents);requestDestination=quietly(requestDestination);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
 window.addEventListener('pagehide',stop);
 
+// A new question is read as soon as it appears; one that is already solved stays quiet.
+const auto=()=>store.settings.autoVoice!==false;
+function announce(){if(auto()&&page==='play'&&session&&!session.solved&&!session.finished&&session.pendingId==null&&session.pendingValue==null)sayQuestion();}
+const load=loadQuestion;
+loadQuestion=function(...args){const r=load.apply(this,args);announce();return r;};
+const begin=startGame;
+startGame=function(...args){stop();const r=begin.apply(this,args);announce();return r;};
+// Dragging the last berry brings up a second question.
+const move=legacyCommitMove;
+legacyCommitMove=function(...args){const before=session?.phase,r=move.apply(this,args);if(before==='action'&&session?.phase==='answer')announce();return r;};
+
+const autoBox=document.getElementById('voiceAuto');
+autoBox.checked=auto();
+autoBox.onchange=()=>{store.settings.autoVoice=autoBox.checked;save();};
 const box=document.getElementById('voiceOn');
 box.checked=enabled();
 box.onchange=()=>{store.settings.voice=box.checked;save();stop();if(page==='play'&&session)renderRound();};
