@@ -13,3 +13,5 @@ v0.54: position lessons redrawn as storybook scenes; the articles a/an are read 
 v0.55: the speaker button also reads math questions, stories and equations in Korean. These clips were made with Supertonic 3 (model weights: Open RAIL-M), preset male voice sid 5, speed 0.85, and are named by the hash of the on-screen text.
 
 v0.56: each new question is read automatically (setting: `autoVoice`, on by default); the speaker button repeats it.
+
+v0.57: English narration re-recorded 10% faster (speed 0.671 for words, 0.715 for sentences, playback rate 1.025). A final v is softened so that "have" no longer sounds like "has".

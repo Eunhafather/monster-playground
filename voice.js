@@ -35,7 +35,7 @@ function stop(){turn++;player.pause();wake?.();wake=null;show('');}
 async function say(text,from){
  stop();
  if(!text||!enabled())return;
- const mine=turn,list=[].concat(text).flatMap(pieces);
+ const rate=current()?.mode==='english'?1.025:1,mine=turn,list=[].concat(text).flatMap(pieces);
  problem('');show(from);
  // Starting inside the tap lets iPad Safari keep playing once the file arrives.
  player.src=SILENCE;player.play().catch(()=>{});
@@ -43,7 +43,7 @@ async function say(text,from){
   const clips=list.map(clip);clips.forEach(c=>c.catch(()=>{}));
   for(let i=0;i<clips.length;i++){
    const url=await clips[i];if(mine!==turn)return;
-   await new Promise((done,fail)=>{wake=done;player.onended=done;player.onerror=()=>fail(Error('playback'));player.src=url;player.play().catch(fail);});
+   await new Promise((done,fail)=>{wake=done;player.onended=done;player.onerror=()=>fail(Error('playback'));player.src=url;player.defaultPlaybackRate=player.playbackRate=rate;player.play().catch(fail);});
    if(mine!==turn)return;
    if(i<clips.length-1)await new Promise(done=>setTimeout(done,320));
    if(mine!==turn)return;
