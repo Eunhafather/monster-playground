@@ -15,6 +15,13 @@ const mathText=q=>{
  }
  return [q.prompt,['story','equation'].includes(q.scene?.kind)?q.scene.text:''].filter(Boolean);
 };
+// The Korean voice cannot say English words, and the reading lesson keeps its word silent, so those lines are shortened.
+const SPOKEN={e07:'이 소리를 내는 동물을 찾아봐요.',e26:'끝소리가 비슷한 말을 골라요.',e32:'단어에 맞는 그림을 찾아봐요.'};
+const meaningText=q=>{
+ if(SPOKEN[q.catalogId])return SPOKEN[q.catalogId];
+ return q.catalogId==='e34'?q.translation.replace(/[a-z]+의 첫소리/i,'첫소리'):q.translation;
+};
+const withMeaning=()=>store.settings.meaningVoice!==false;
 const answerText=q=>q.catalogId==='e48'?q.explanation:q.catalogId==='e32'?q.options.find(o=>o.id===q.correct).en:'';
 const enabled=()=>store.settings.voice!==false;
 const SILENCE='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
@@ -32,10 +39,10 @@ const button=()=>app.querySelector('.say-question');
 function show(state){const b=button();if(b){b.classList.toggle('saying',state==='question');b.setAttribute('aria-pressed',String(state==='question'));}}
 function problem(text){const line=app.querySelector('.say-problem');if(line)line.textContent=text;}
 function stop(){turn++;player.pause();wake?.();wake=null;show('');}
-async function say(text,from){
+async function say(text,from,meaning=''){
  stop();
  if(!text||!enabled())return;
- const rate=current()?.mode==='english'?1.025:1,mine=turn,list=[].concat(text).flatMap(pieces);
+ const rate=current()?.mode==='english'?1.025:1,mine=turn,first=[].concat(text).flatMap(pieces),list=first.concat(meaning?pieces(meaning):[]);
  problem('');show(from);
  // Starting inside the tap lets iPad Safari keep playing once the file arrives.
  player.src=SILENCE;player.play().catch(()=>{});
@@ -43,9 +50,9 @@ async function say(text,from){
   const clips=list.map(clip);clips.forEach(c=>c.catch(()=>{}));
   for(let i=0;i<clips.length;i++){
    const url=await clips[i];if(mine!==turn)return;
-   await new Promise((done,fail)=>{wake=done;player.onended=done;player.onerror=()=>fail(Error('playback'));player.src=url;player.defaultPlaybackRate=player.playbackRate=rate;player.play().catch(fail);});
+   await new Promise((done,fail)=>{wake=done;player.onended=done;player.onerror=()=>fail(Error('playback'));player.src=url;player.defaultPlaybackRate=player.playbackRate=i<first.length?rate:1;player.play().catch(fail);});
    if(mine!==turn)return;
-   if(i<clips.length-1)await new Promise(done=>setTimeout(done,320));
+   if(i<clips.length-1)await new Promise(done=>setTimeout(done,i===first.length-1?650:320));
    if(mine!==turn)return;
   }
  }catch(e){
@@ -55,8 +62,8 @@ async function say(text,from){
  if(mine===turn){wake=null;show('');}
 }
 const current=()=>session?.deck?.[session.index];
-window.sayQuestion=()=>{const q=current();if(q)say(q.mode==='english'?questionText(q):mathText(q),'question');};
-window.storyVoice={stop,pieces,file,mathText,questionText,optionText,answerText};
+window.sayQuestion=()=>{const q=current();if(q)say(q.mode==='english'?questionText(q):mathText(q),'question',q.mode==='english'&&withMeaning()?meaningText(q):'');};
+window.storyVoice={stop,meaningText,pieces,file,mathText,questionText,optionText,answerText};
 
 const decorate=decorateQuestion;
 decorateQuestion=function(){
@@ -104,6 +111,9 @@ legacyCommitMove=function(...args){const before=session?.phase,r=move.apply(this
 const autoBox=document.getElementById('voiceAuto');
 autoBox.checked=auto();
 autoBox.onchange=()=>{store.settings.autoVoice=autoBox.checked;save();};
+const meaningBox=document.getElementById('voiceMeaning');
+meaningBox.checked=withMeaning();
+meaningBox.onchange=()=>{store.settings.meaningVoice=meaningBox.checked;save();};
 const box=document.getElementById('voiceOn');
 box.checked=enabled();
 box.onchange=()=>{store.settings.voice=box.checked;save();stop();if(page==='play'&&session)renderRound();};

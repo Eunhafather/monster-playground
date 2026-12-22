@@ -22,3 +22,6 @@ html body svg.story-mini.study-art:not(svg svg){border-radius:8px;filter:none}
 #app .trail .bank-scene>.story-place.bank-location{width:min(330px,78%);margin:auto}
 #app .trail .bank-options.two:has(.story-place){max-width:640px;margin-inline:auto}
 #app .trail.english .bank-options .choice:has(.story-place) .foodname{font-size:clamp(17px,3.4vw,24px);color:var(--ink)}
+/* Big or small: both sizes side by side */
+#app .trail .bank-scene.size-scene{padding:0;overflow:hidden;background:none;min-height:0}
+#app .trail .size-scene>svg{display:block;width:100%!important;height:auto!important;max-width:660px;margin:auto;border-radius:18px}

@@ -15,3 +15,5 @@ v0.55: the speaker button also reads math questions, stories and equations in Ko
 v0.56: each new question is read automatically (setting: `autoVoice`, on by default); the speaker button repeats it.
 
 v0.57: English narration re-recorded 10% faster (speed 0.671 for words, 0.715 for sentences, playback rate 1.025). A final v is softened so that "have" no longer sounds like "has".
+
+v0.58: after an English question the Korean meaning is read too (setting: `meaningVoice`; Supertonic 3 clips). The big/small phrase lesson shows both sizes with the target circled. "opposite" and "can" questions have more natural Korean.

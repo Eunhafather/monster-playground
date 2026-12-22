@@ -325,6 +325,7 @@ bankLocation=function(loc,actor,anchor='#4d87b5'){
 };
 const oldVisual=bankVisual;
 bankVisual=function(option){
+ if(option.visual==='wordPicture'&&option.pictureItem&&['big','small'].includes(option.pictureKey)&&sprite(option.pictureItem))return wordScene(option.pictureItem,option.pictureKey==='big'?92:40,true);
  if(option.visual!=='icon')return oldVisual(option);
  if(Object.hasOwn(named,option.key))return named[option.key];
  if(Object.hasOwn(R,option.ko))return R[option.ko];
@@ -332,8 +333,17 @@ bankVisual=function(option){
  const art=wordScene(words.get(plainKey(option.icon)),option.size,['e14','e15'].includes(lesson()));
  return art||oldVisual(option);
 };
+// Size only means something next to another one, so both sizes are shown and the one being asked about is circled.
+function sizeScene(q){
+ const key=q.meaning.item,art=sprite(key),big=!!q.meaning.big,bigLeft=bankHash(key+q.meaning.actor)%2===0;
+ const spot=(x,k)=>o(x,214,46*k,7,'#3a3a2a','opacity=".15"')+g(`translate(${x-50*k} ${216-96*k}) scale(${k})`,art);
+ const bx=bigLeft?165:355,sx=bigLeft?372:148,B1=1.82,S1=.72;
+ const mark=big?ring(bx,216-48*B1,101,101):ring(sx,216-48*S1,52,52);
+ return `<div class="lesson-scene bank-scene size-scene"><svg viewBox="0 0 520 250" role="img" aria-label="큰 것과 작은 것 가운데 ${big?'큰':'작은'} 쪽에 동그라미가 있어요">${r(0,0,520,250,0,'#d9f0fb')+o(70,40,30,14,'#fff')+o(90,31,18,14,'#fff')+o(455,48,30,14,'#fff')+o(437,39,18,14,'#fff')+p('M0 176Q130 140 270 168T520 160V250H0Z','#b7e08f')+p('M0 200Q240 184 520 202V250H0Z','#9ad27a')+spot(bx,B1)+spot(sx,S1)+mark}</svg></div>`;
+}
 const oldScene=bankScene;
 bankScene=function(q){
+ if(q.catalogId==='e25'&&sprite(q.meaning?.item))return sizeScene(q);
  const role=q.catalogId==='e35'&&Q[q.meaning?.role];
  return role?`<div class="lesson-scene bank-scene role-scene">${role}<p class="scene-caption">${esc(q.scene.caption)}</p></div>`:oldScene(q);
 };
