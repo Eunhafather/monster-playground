@@ -18,4 +18,6 @@ v0.57: English narration re-recorded 10% faster (speed 0.671 for words, 0.715 fo
 
 v0.58: after an English question the Korean meaning is read too (setting: `meaningVoice`; Supertonic 3 clips). The big/small phrase lesson shows both sizes with the target circled. "opposite" and "can" questions have more natural Korean.
 
-v0.59: numbered choices always run 1번, 2번, 3번 from the left (length, height, water). Left/right lessons show the left choice first, and number, group and graph comparisons list choices in the same order as the picture. Subtraction lessons have a drag board (`takeaway.js`, `takeaway.css`): pictures are dragged into an empty space and the rest are counted by tapping.
+v0.59: numbered choices always run 1번, 2번, 3번 from the left (length, height, water). Left/right lessons show the left choice first, and number, group and graph comparisons list choices in the same order as the picture. Subtraction lessons have a drag board (now `drag-board.js`, `drag-board.css`): pictures are dragged into an empty space and the rest are counted by tapping.
+
+v0.60: addition lessons use the same drag board: the starting group is in a yellow frame and the new pictures are dragged into it. The answer choices have a heading so they are not mistaken for the question picture.
