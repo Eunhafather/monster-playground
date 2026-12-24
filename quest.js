@@ -179,16 +179,21 @@ const finish=finishGame;
 finishGame=function(){
  const playing=session,was=playing?.finished;finish();
  if(!playing||was||!playing.finished)return;
- const fresh=recordRound(playing.mode),panel=app.querySelector('.celebrate');if(!panel)return;
- const other=playing.mode==='english'?'math':'english',done=today();
- const praise=playing.retries?'틀려도 다시 생각해서 끝까지 풀었구나!':playing.helps?'힌트를 보고 스스로 답을 찾았구나!':'열 문제를 차근차근 끝까지 풀었구나!';
+ result(playing.mode,playing.retries?'틀려도 다시 생각해서 끝까지 풀었구나!':playing.helps?'힌트를 보고 스스로 답을 찾았구나!':'열 문제를 차근차근 끝까지 풀었구나!');
+};
+// The listening round counts as the English half of the day. Returns true when it brings the stamp.
+window.questFinish=result;
+function result(mode,praise){
+ const fresh=recordRound(mode),panel=app.querySelector('.celebrate');if(!panel)return fresh;
+ const other=mode==='english'?'math':'english',done=today();
  const html=fresh?`<section class="quest-result new"><div class="stamp-drop">${stampArt(done.stamp)}</div><h2>${done.stamp==='crown'?'깜짝 왕관 도장이야!':'오늘의 도장을 받았어!'}</h2><p>소원별도 하나 받았어. 지금 ${stars()}개야!</p><button class="quiet" onclick="showQuest()">달력에서 보기</button></section>`
   :done.stamp?'<section class="quest-result"><p>오늘의 도장은 이미 받았어. 더 해 보다니 멋져!</p></section>'
   :`<section class="quest-result"><h2>오늘의 모험 절반 끝!</h2><p>${NAMES[other]}까지 하면 오늘의 도장을 받아. 쉬었다가 해도 괜찮아!</p>${`<button class="primary" onclick="startGame('${other}')">${NAMES[other]} 하기 →</button>`}</section>`;
- const title=panel.querySelector('h1');if(title?.textContent==='오늘의 모험, 잘 마쳤어요!'&&!fresh)title.textContent=NAMES[playing.mode]+', 잘 마쳤어요!';
+ const title=panel.querySelector('h1');if(title?.textContent==='오늘의 모험, 잘 마쳤어요!'&&!fresh)title.textContent=NAMES[mode]+', 잘 마쳤어요!';
  panel.querySelector('.sub')?.insertAdjacentHTML('afterend',`<p class="quest-praise">${praise}</p>${html}`);
- speak(fresh?'done':done.stamp?'rest':other,true);
-};
+ if(page!=='reward'||fresh||session)speak(fresh?'done':done.stamp?'rest':other,true);
+ return fresh;
+}
 
 // ---- parent settings, reset and a new day ----
 const open=openParents;

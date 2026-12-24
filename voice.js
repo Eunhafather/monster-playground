@@ -41,29 +41,29 @@ function problem(text){const line=app.querySelector('.say-problem');if(line)line
 function stop(){turn++;player.pause();wake?.();wake=null;show('');}
 async function say(text,from,meaning=''){
  stop();
- if(!text||!enabled())return;
- const rate=from!=='guide'&&current()?.mode==='english'?1.025:1,mine=turn,first=[].concat(text).flatMap(pieces),list=first.concat(meaning?pieces(meaning):[]);
+ if(!text||!enabled())return false;
+ const rate=from!=='guide'&&from!=='listen'&&current()?.mode==='english'?1.025:1,mine=turn,first=[].concat(text).flatMap(pieces),list=first.concat(meaning?pieces(meaning):[]);
  problem('');show(from);
  // Starting inside the tap lets iPad Safari keep playing once the file arrives.
  player.src=SILENCE;player.play().catch(()=>{});
  try{
   const clips=list.map(clip);clips.forEach(c=>c.catch(()=>{}));
   for(let i=0;i<clips.length;i++){
-   const url=await clips[i];if(mine!==turn)return;
+   const url=await clips[i];if(mine!==turn)return false;
    await new Promise((done,fail)=>{wake=done;player.onended=done;player.onerror=()=>fail(Error('playback'));player.src=url;player.defaultPlaybackRate=player.playbackRate=i<first.length?rate:1;player.play().catch(fail);});
-   if(mine!==turn)return;
-   if(i<clips.length-1)await new Promise(done=>setTimeout(done,i===first.length-1?650:320));
-   if(mine!==turn)return;
+   if(mine!==turn)return false;
+   if(i<clips.length-1)await new Promise(done=>setTimeout(done,i===first.length-1||from==='listen'?650:320));
+   if(mine!==turn)return false;
   }
  }catch(e){
-  if(mine!==turn)return;
+  if(mine!==turn)return false;
   problem(e.name==='NotAllowedError'?'스피커 버튼을 눌러 주세요.':'소리를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.');
  }
  if(mine===turn){wake=null;show('');}
 }
 const current=()=>session?.deck?.[session.index];
 window.sayQuestion=()=>{const q=current();if(q)say(q.mode==='english'?questionText(q):mathText(q),'question',q.mode==='english'&&withMeaning()?meaningText(q):'');};
-window.storyVoice={stop,say:text=>say(text,'guide'),meaningText,pieces,file,mathText,questionText,optionText,answerText};
+window.storyVoice={stop,say:(text,from='guide',meaning='')=>say(text,from,meaning),meaningText,pieces,file,mathText,questionText,optionText,answerText};
 
 const decorate=decorateQuestion;
 decorateQuestion=function(){
