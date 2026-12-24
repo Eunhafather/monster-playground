@@ -21,3 +21,5 @@ v0.58: after an English question the Korean meaning is read too (setting: `meani
 v0.59: numbered choices always run 1번, 2번, 3번 from the left (length, height, water). Left/right lessons show the left choice first, and number, group and graph comparisons list choices in the same order as the picture. Subtraction lessons have a drag board (now `drag-board.js`, `drag-board.css`): pictures are dragged into an empty space and the rest are counted by tapping.
 
 v0.60: addition lessons use the same drag board: the starting group is in a yellow frame and the new pictures are dragged into it. The answer choices have a heading so they are not mistaken for the question picture.
+
+v0.61: the grouping lessons (m25, m26) for ages 6 and 7 ask "사과는 모두 몇 개일까요?" with apples on plates that can be tapped and counted; the empty "낱개 0개" basket and the words 묶음/낱개 are gone there. The hint counts on plate by plate. Grade 1 keeps the textbook wording.

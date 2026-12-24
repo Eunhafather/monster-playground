@@ -345,3 +345,37 @@ html body svg.study-art:not(svg svg){display:inline-block;vertical-align:middle;
 @media(prefers-reduced-motion:reduce){
  .stamp-page *,.word-deck .option-card,.math-kit *{transition:none!important}
 }
+
+/* Apples on plates: the grouping lessons for ages 6 and 7 */
+#app .trail>.bank-scene:has(.apple-plates){background:#fff6e4;padding:clamp(12px,2.4vw,24px) clamp(6px,1.6vw,18px)}
+.apple-plates{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px clamp(12px,3vw,30px);width:100%}
+.plate-row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;flex:0 1 auto;min-width:0;max-width:100%}
+.apple-plate{position:relative;box-sizing:border-box;display:grid;place-items:center;background:#fff;border:7px solid #ffc9d3;border-radius:50%;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 5px #ffe6ea,0 6px 0 #e8d3b4}
+.plate-apples{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:2px}
+#app .plate-apple{--apple:58px;position:relative;box-sizing:border-box;display:grid;place-items:center;width:var(--apple);height:var(--apple);min-width:0;min-height:0;padding:0;margin:0;border:0;background:none;box-shadow:none;font-size:calc(var(--apple)*.84);line-height:1}
+#app .trail .plate-apple.counted{outline:0;background:none}
+#app .trail .plate-apple small:not(:empty){position:absolute;inset:auto;top:52%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;min-width:28px;height:28px;padding:0 4px;box-sizing:border-box;border:2px solid #fff;border-radius:20px;background:#196653;color:#fff;font-size:18px;line-height:1;animation:none}
+.per-2 .plate-row{gap:12px 9px}
+.per-2 .apple-plate{width:158px;height:120px}
+#app .per-2 .plate-apple{--apple:66px}
+.per-5 .apple-plate{width:234px;height:160px;border-radius:66px}
+.per-5 .plate-apples{width:180px}
+.per-10 .apple-plate{width:300px;height:158px;border-radius:80px}
+.per-10 .plate-apples{width:262px}
+#app .per-10 .plate-apple{--apple:50px}
+.loose-apples{display:grid;grid-template-columns:repeat(var(--loose),auto);gap:4px;justify-content:center}
+.plates-hint .apple-plate{margin-bottom:16px}
+.plate-total{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);min-width:44px;padding:3px 9px;box-sizing:border-box;border:3px solid #fff;border-radius:22px;background:#196653;color:#fff;font-size:22px;line-height:1.2;text-align:center}
+@media(max-width:900px){.per-2 .apple-plate{width:128px;height:104px}#app .per-2 .plate-apple{--apple:50px}}
+@media(max-width:540px){
+.per-2 .apple-plate{width:min(148px,47%);height:108px}
+#app .per-2 .plate-apple{--apple:58px}
+.per-5 .plate-row{gap:12px 8px}
+.per-5 .apple-plate{width:calc(50% - 4px);height:118px;border-width:5px;border-radius:44px}
+.per-5 .apple-plate:only-child{width:200px;height:138px}
+.per-5 .plate-apples{width:138px}
+#app .per-5 .plate-apple{--apple:44px}
+.per-10 .apple-plate{width:min(300px,100%);height:142px}
+.per-10 .plate-apples{width:240px}
+#app .per-10 .plate-apple{--apple:46px}
+}

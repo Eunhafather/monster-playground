@@ -479,7 +479,12 @@ nextRound=function(){
    const panel=app.querySelector('.trail'),q=current();
    if(!panel||panel.dataset.hands)return;
    panel.dataset.hands='1';
-   if(['m01','m02','m05','m06','m09'].includes(q.catalogId))counter(panel);
+   if(['m01','m02','m05','m06','m09'].includes(q.catalogId)||q.scene?.plates)counter(panel);
+   if(q.scene?.plates){
+     const label=select(panel,'.task-head .eyebrow');
+     if(label)label.textContent=label.textContent.split(' · ')[0]+' · 접시에 담긴 사과 세기';
+     select(panel,'.bank-options')?.insertAdjacentHTML('beforebegin','<p class="answer-title">답을 골라요</p>');
+   }
    if(['m31','m32','m33','m50','e13','e14','e15'].includes(q.catalogId))attachPieces(panel,q);
    if(['m46','m47'].includes(q.catalogId))practice(panel);
  };
