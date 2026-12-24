@@ -23,3 +23,5 @@ v0.59: numbered choices always run 1번, 2번, 3번 from the left (length, heigh
 v0.60: addition lessons use the same drag board: the starting group is in a yellow frame and the new pictures are dragged into it. The answer choices have a heading so they are not mistaken for the question picture.
 
 v0.61: the grouping lessons (m25, m26) for ages 6 and 7 ask "사과는 모두 몇 개일까요?" with apples on plates that can be tapped and counted; the empty "낱개 0개" basket and the words 묶음/낱개 are gone there. The hint counts on plate by plate. Grade 1 keeps the textbook wording.
+
+v0.62: today's adventure (`quest.js`, `quest.css`). One English and one math round a day earn a calendar stamp and one wish star; missed days cost nothing. Good deeds are approved by an adult (multiplication gate) for one wish star each, and wish stars are spent on a family wish. They are saved as `store.quest` and never change the evolution stars. Inspired by a parent's reward system, without wagers, sibling ranking or score conditions.

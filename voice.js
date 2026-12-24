@@ -42,7 +42,7 @@ function stop(){turn++;player.pause();wake?.();wake=null;show('');}
 async function say(text,from,meaning=''){
  stop();
  if(!text||!enabled())return;
- const rate=current()?.mode==='english'?1.025:1,mine=turn,first=[].concat(text).flatMap(pieces),list=first.concat(meaning?pieces(meaning):[]);
+ const rate=from!=='guide'&&current()?.mode==='english'?1.025:1,mine=turn,first=[].concat(text).flatMap(pieces),list=first.concat(meaning?pieces(meaning):[]);
  problem('');show(from);
  // Starting inside the tap lets iPad Safari keep playing once the file arrives.
  player.src=SILENCE;player.play().catch(()=>{});
@@ -63,7 +63,7 @@ async function say(text,from,meaning=''){
 }
 const current=()=>session?.deck?.[session.index];
 window.sayQuestion=()=>{const q=current();if(q)say(q.mode==='english'?questionText(q):mathText(q),'question',q.mode==='english'&&withMeaning()?meaningText(q):'');};
-window.storyVoice={stop,meaningText,pieces,file,mathText,questionText,optionText,answerText};
+window.storyVoice={stop,say:text=>say(text,'guide'),meaningText,pieces,file,mathText,questionText,optionText,answerText};
 
 const decorate=decorateQuestion;
 decorateQuestion=function(){
